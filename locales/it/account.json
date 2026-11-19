@@ -15,7 +15,8 @@
     "best_streak_short": "Serie",
     "month": "Questo mese",
     "points": "Punti",
-    "medals": "Medaglie"
+    "medals": "Medaglie",
+    "saves": "Jolly della serie: {{ count }} su {{ max }}. Ogni 7° giorno di fila ne guadagni uno, e un jolly recupera una sfida del giorno saltata."
   },
   "public_profile": "Il tuo profilo come lo vedono gli altri",
   "last_weeks": "Ultime cinque settimane",
@@ -171,7 +172,9 @@
       "shared_many_body": "Nuove soluzioni: {{ count }}. L’ultima di {{ name }}.",
       "group_title": "Nuovo puzzle in {{ group }}",
       "group_body": "{{ name }} ha pubblicato “{{ title }}”.",
-      "group_body_untitled": "{{ name }} ha pubblicato un nuovo puzzle."
+      "group_body_untitled": "{{ name }} ha pubblicato un nuovo puzzle.",
+      "last_call_catch_up_body": "Recupera {{ weekday }} per non perdere la tua serie di {{ count }} giorni."
     }
-  }
+  },
+  "caught_up": "recuperato"
 }

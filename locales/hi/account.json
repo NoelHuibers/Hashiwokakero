@@ -15,7 +15,8 @@
     "best_streak_short": "स्ट्रीक",
     "month": "इस महीने",
     "points": "अंक",
-    "medals": "मेडल"
+    "medals": "मेडल",
+    "saves": "स्ट्रीक बचाव: {{ max }} में से {{ count }}। लगातार हर 7वें दिन एक मिलता है, और एक बचाव से छूटी दैनिक पहेली पूरी होती है।"
   },
   "public_profile": "आपकी प्रोफ़ाइल, जैसी दूसरों को दिखती है",
   "last_weeks": "पिछले पाँच हफ़्ते",
@@ -171,7 +172,9 @@
       "shared_many_body": "नए हल करने वाले: {{ count }}। सबसे हाल में: {{ name }}।",
       "group_title": "{{ group }} में नई पहेली",
       "group_body": "{{ name }} ने “{{ title }}” पोस्ट की।",
-      "group_body_untitled": "{{ name }} ने नई पहेली पोस्ट की।"
+      "group_body_untitled": "{{ name }} ने नई पहेली पोस्ट की।",
+      "last_call_catch_up_body": "अपनी {{ count }} दिन की स्ट्रीक बचाने के लिए {{ weekday }} की पहेली पूरी करें।"
     }
-  }
+  },
+  "caught_up": "बाद में पूरी की"
 }

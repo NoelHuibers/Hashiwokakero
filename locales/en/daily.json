@@ -88,5 +88,25 @@
     "submit_pending": "Saving your result…",
     "submit_error": "Your result could not be confirmed. Your solved board is safe. Retry to check and save it.",
     "submit_retry": "Retry result"
+  },
+  "catch_up": {
+    "offer_title": "You missed {{ weekday }}",
+    "offer_text": "Catch it up to keep your {{ count }}-day streak. It's unranked, and finishing it uses one save.",
+    "offer_last": "Last chance: it can only be caught up until the next daily.",
+    "offer_button": "Catch up",
+    "saves": "Saves",
+    "badge": "Catch-up · unranked",
+    "cover_title": "Catch up {{ weekday }}",
+    "cover_lead": "The daily you missed, timed on the server. Only you see your time: no rank, no points. When you finish, one save is spent and the day counts for your streak.",
+    "no_help": "No hints, checks or giving up in a catch-up. Leaving costs nothing.",
+    "nothing_title": "Nothing to catch up",
+    "nothing_text": "Every 7th day in a row earns a streak save. With one, a missed daily can be caught up within two days.",
+    "today": "Today's daily",
+    "done_title": "Streak kept!",
+    "done_text": "{{ weekday }} counts for your streak: {{ count }} days now.",
+    "saves_left": "Saves left",
+    "next": "Catch up {{ weekday }} too",
+    "closed_title": "Too late to catch up",
+    "meta_title": "Catch up a missed daily"
   }
 }

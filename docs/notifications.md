@@ -4,7 +4,7 @@ Hashi tells players about five things, each with its own switch:
 
 | Kind (`NotifyKind`) | When | Tap opens |
 | --- | --- | --- |
-| `last_call` | The player's streak is open (yesterday's daily solved and ranked or caught up, or a missed day after the streak that can still be caught up, see [streak saves](streak-saves.md)) and today's daily isn't done, about three hours before the daily changes, in their own time zone | `/` |
+| `last_call` | The player's streak is open (yesterday's daily solved and ranked or caught up, or a missed day after the streak that can still be caught up, see [streak saves](streak-saves.md)) and today's daily isn't done, or the missed day can only be caught up until the end of today; about three hours before the daily changes, in their own time zone. With a missed day the text asks to catch it up: "Catch up Tuesday to keep your 12-day streak" | `/` |
 | `race` | Someone opens a race in one of the player's groups (not for rematches) | `/groups/<g>/races/<id>` |
 | `rival` | A rival finishes today's daily faster than the player did (ranked results only) | `/` |
 | `shared` | Players solve a puzzle the player shared, counted (`New solvers: 3`) | `/p/<code>` |
@@ -46,6 +46,15 @@ The group river doesn't notify.
   (`server/notify/timing.rs`). Without one it's UTC. At most one per player and daily, and
   never once today's daily is done anywhere: the server checks again when a device picks it
   up.
+- **A missed day to catch up** ([streak saves](streak-saves.md)). With an open gap the last
+  call names its oldest day and the streak (`Args::day`, `Args::count`; the weekday in the
+  device's language, `account.notifications.push.last_call_catch_up_body`). It also comes
+  once today's daily is done if that day can only be caught up until the end of today (it is
+  `today - 2`), and then it goes out until the day is caught up. A gap of yesterday alone stays
+  open until tomorrow: once today's daily is done, no last call (`notify::last_call`). The
+  candidates are the players with a counted day within the last three days; only those
+  without both yesterday and the day before counted get their history walked
+  (`streak_state`).
 - **Limits.** The same notification (`collapse_key`) comes once in a window, each kind has a
   daily cap, and all but the last call share `SOCIAL_PER_DAY` (8) (`notify::Rule`):
 
@@ -92,7 +101,8 @@ The group river doesn't notify.
   `queue_last_calls`, `flush_shared` (solves held back by the 3-hour window, and those through
   races on shared puzzles), `deliver` through the configured channels, `delete_old`.
 - A device gets rows with `id > cursor`. `pending` renders them and filters what no longer
-  goes out (switched off, blocked since, last call for a daily done since, expired); `take`
+  goes out (switched off, blocked since, last call for a daily done since, unless it asks to
+  catch up a day that closes today, or for a day caught up since, expired); `take`
   moves the cursor with a compare-and-set (`WHERE cursor = <old>`), which is what claims the
   rows: nothing is sent twice, a failed send is lost.
 

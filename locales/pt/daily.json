@@ -88,5 +88,25 @@
     "submit_pending": "A guardar o resultado…",
     "submit_error": "Não foi possível confirmar o resultado. O tabuleiro resolvido está seguro. Tenta novamente para verificar e guardar.",
     "submit_retry": "Tentar resultado novamente"
+  },
+  "catch_up": {
+    "offer_title": "Você perdeu o desafio de {{ weekday }}",
+    "offer_text": "Recupere para manter sua sequência de {{ count }} dias. Fica fora do ranking, e terminar usa um coringa.",
+    "offer_last": "Última chance: só dá para recuperar até o próximo desafio.",
+    "offer_button": "Recuperar",
+    "saves": "Coringas",
+    "badge": "Recuperação · fora do ranking",
+    "cover_title": "Recupere o desafio de {{ weekday }}",
+    "cover_lead": "O desafio diário que você perdeu, com o relógio no servidor. Só você vê seu tempo: sem posição, sem pontos. Ao terminar, um coringa é usado e o dia conta para sua sequência.",
+    "no_help": "Na recuperação não há dicas, verificações nem desistência. Sair não custa nada.",
+    "nothing_title": "Nada para recuperar",
+    "nothing_text": "A cada 7 dias seguidos você ganha um coringa de sequência. Com ele dá para recuperar um desafio diário perdido em até dois dias.",
+    "today": "O desafio de hoje",
+    "done_title": "Sequência mantida!",
+    "done_text": "O desafio de {{ weekday }} conta para sua sequência: agora são {{ count }} dias.",
+    "saves_left": "Coringas restantes",
+    "next": "Recupere também o desafio de {{ weekday }}",
+    "closed_title": "Tarde demais para recuperar",
+    "meta_title": "Recupere um desafio diário perdido"
   }
 }

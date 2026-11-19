@@ -15,7 +15,8 @@
     "best_streak_short": "Beruntun",
     "month": "Bulan ini",
     "points": "Poin",
-    "medals": "Medali"
+    "medals": "Medali",
+    "saves": "Penyelamat rekor beruntun: {{ count }} dari {{ max }}. Setiap hari ke-7 berturut-turut memberi satu, dan satu penyelamat menyusul satu teka-teki harian yang terlewat."
   },
   "public_profile": "Profilmu seperti yang dilihat orang lain",
   "last_weeks": "Lima minggu terakhir",
@@ -171,7 +172,9 @@
       "shared_many_body": "Pemecah baru: {{ count }}. Terakhir: {{ name }}.",
       "group_title": "Teka-teki baru di {{ group }}",
       "group_body": "{{ name }} mengunggah “{{ title }}”.",
-      "group_body_untitled": "{{ name }} mengunggah teka-teki baru."
+      "group_body_untitled": "{{ name }} mengunggah teka-teki baru.",
+      "last_call_catch_up_body": "Susul hari {{ weekday }} agar rekor beruntunmu ({{ count }} hari) tetap jalan."
     }
-  }
+  },
+  "caught_up": "disusul"
 }

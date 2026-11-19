@@ -88,5 +88,25 @@
     "submit_pending": "正在儲存結果…",
     "submit_error": "無法確認你的結果。已解出的棋盤已保留。請重試以確認並儲存結果。",
     "submit_retry": "重試結果"
+  },
+  "catch_up": {
+    "offer_title": "你錯過了{{ weekday }}的謎題",
+    "offer_text": "補上它，保住你{{ count }}天的連勝。不列入排名，完成時會用掉一張補簽卡。",
+    "offer_last": "最後機會：只能在下一道每日謎題到來前補上。",
+    "offer_button": "補上",
+    "saves": "補簽卡",
+    "badge": "補簽 · 不列入排名",
+    "cover_title": "補上{{ weekday }}的謎題",
+    "cover_lead": "你錯過的每日謎題，計時在伺服器上進行。用時只有你自己看得到：沒有名次，也沒有積分。完成時用掉一張補簽卡，這一天會計入你的連勝。",
+    "no_help": "補簽時沒有提示、檢查和放棄。中途離開不消耗任何東西。",
+    "nothing_title": "沒有需要補的謎題",
+    "nothing_text": "每連續 7 天可獲得一張補簽卡。有了它，錯過的每日謎題可在兩天內補上。",
+    "today": "今日之橋",
+    "done_title": "連勝保住了！",
+    "done_text": "{{ weekday }}已計入你的連勝：現在是 {{ count }} 天。",
+    "saves_left": "剩餘補簽卡",
+    "next": "也補上{{ weekday }}",
+    "closed_title": "補簽已過期",
+    "meta_title": "補上錯過的每日謎題"
   }
 }

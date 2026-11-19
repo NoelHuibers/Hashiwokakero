@@ -95,7 +95,8 @@
     "too_many_reports": "Per oggi hai inviato abbastanza segnalazioni, riprova domani.",
     "mail_unavailable": "Al momento da qui non si possono inviare email, quindi le email di recupero e il reset della password non funzionano.",
     "link_expired": "Questo link è scaduto o è già stato usato.",
-    "email_taken": "Questo indirizzo è già l’email di recupero di un altro account. Rimuovilo prima da lì."
+    "email_taken": "Questo indirizzo è già l’email di recupero di un altro account. Rimuovilo prima da lì.",
+    "catch_up_closed": "Questa sfida del giorno non si può più recuperare. Nessun jolly è stato usato."
   },
   "solver": {
     "title": "Solver SAT",

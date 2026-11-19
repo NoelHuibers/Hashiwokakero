@@ -2,6 +2,7 @@
 
 pub mod about;
 mod actions;
+pub mod catch_up;
 #[cfg(any(feature = "browser", test))]
 mod clock;
 pub mod cover;
@@ -18,7 +19,9 @@ use std::time::Duration;
 use leptos::prelude::*;
 use leptos::task::spawn_local;
 
-use crate::api::{PaidAction, PaidOutcome, daily_paid_action, daily_recover_actions, daily_reveal};
+use crate::api::{
+    PaidAction, PaidOutcome, daily_paid_action, daily_recover_actions, daily_reveal, load_catch_up,
+};
 use crate::components::board::{BoardMode, BoardView};
 use crate::components::celebration::Petals;
 use crate::components::ui::badge::{Badge, BadgeVariant};
@@ -35,6 +38,7 @@ use crate::seo::{PageMeta, site_ld};
 use crate::state::{Auth, DailyGame, Status, ToastKind, error_toast, toast};
 
 use about::About;
+use catch_up::CatchUpOffer;
 use cover::Cover;
 use ranking::RankingCard;
 use recovery::{Fetch, Phase};
@@ -147,6 +151,25 @@ pub fn DailyPage() -> impl IntoView {
         if loaded {
             untrack(|| daily.identity_changed(user));
         }
+    });
+
+    // A missed daily the player can catch up with a streak save, again when the player changes
+    // or today's daily is done (it adds to the streak the offer names)
+    let catch_up = RwSignal::new(None);
+    let today_done = Memo::new(move |_| daily.finished());
+    Effect::new(move |_| {
+        let (loaded, user) = identity.get();
+        today_done.track();
+        if !loaded || user.is_none() {
+            catch_up.set(None);
+            return;
+        }
+        spawn_local(async move {
+            // Only an offer: without it the daily is all the same
+            if let Ok(offer) = load_catch_up().await {
+                catch_up.try_set(offer);
+            }
+        });
     });
 
     // A new day started while the page was open
@@ -575,6 +598,7 @@ pub fn DailyPage() -> impl IntoView {
                     <Show when=move || daily.started() && (daily.finished() || matches!(game.status.get(), Status::Won | Status::Revealed))>
                         <ResultCard daily=daily />
                     </Show>
+                    <CatchUpOffer daily offer=catch_up />
                     <RivalsCard daily=daily />
                     <RankingCard daily=daily />
                     <WeekCard daily=daily />

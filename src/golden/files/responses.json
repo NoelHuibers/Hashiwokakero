@@ -134,6 +134,57 @@
       "First"
     ]
   },
+  "catch_up": {
+    "day": 20380,
+    "difficulty": "Medium",
+    "streak": 12,
+    "saves": 2,
+    "missed": [
+      20380,
+      20381
+    ],
+    "puzzle": {
+      "width": 3,
+      "height": 3,
+      "islands": [
+        {
+          "pos": {
+            "x": 0,
+            "y": 0
+          },
+          "required": 2
+        },
+        {
+          "pos": {
+            "x": 2,
+            "y": 0
+          },
+          "required": 3
+        },
+        {
+          "pos": {
+            "x": 2,
+            "y": 2
+          },
+          "required": 1
+        }
+      ]
+    },
+    "started_at": 1760000000000,
+    "server_now": 1760000100000
+  },
+  "catch_up_result": {
+    "day": 20380,
+    "time_ms": 95000,
+    "streak": 13,
+    "saves": 1,
+    "missed": [
+      20381
+    ],
+    "stamps": [
+      "Streak7"
+    ]
+  },
   "leaderboard": {
     "day": 20381,
     "difficulty": "Hard",

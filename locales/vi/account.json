@@ -15,7 +15,8 @@
     "best_streak_short": "Chuỗi",
     "month": "Tháng này",
     "points": "Điểm",
-    "medals": "Huy chương"
+    "medals": "Huy chương",
+    "saves": "Lượt cứu chuỗi: {{ count }} trên {{ max }}. Cứ mỗi ngày thứ 7 liên tiếp bạn nhận một lượt, và một lượt giải bù được một câu đố ngày bị bỏ lỡ."
   },
   "public_profile": "Hồ sơ của bạn như người khác thấy",
   "last_weeks": "Năm tuần qua",
@@ -171,7 +172,9 @@
       "shared_many_body": "Người giải mới: {{ count }}. Gần nhất: {{ name }}.",
       "group_title": "Câu đố mới trong {{ group }}",
       "group_body": "{{ name }} đã đăng “{{ title }}”.",
-      "group_body_untitled": "{{ name }} đã đăng một câu đố mới."
+      "group_body_untitled": "{{ name }} đã đăng một câu đố mới.",
+      "last_call_catch_up_body": "Giải bù câu đố {{ weekday }} để giữ chuỗi {{ count }} ngày của bạn."
     }
-  }
+  },
+  "caught_up": "đã giải bù"
 }

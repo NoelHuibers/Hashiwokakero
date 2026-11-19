@@ -15,7 +15,8 @@
     "best_streak_short": "Streak",
     "month": "This month",
     "points": "Points",
-    "medals": "Medals"
+    "medals": "Medals",
+    "saves": "Streak saves: {{ count }} of {{ max }}. Every 7th day in a row earns one, and one catches up a missed daily."
   },
   "public_profile": "Your profile as others see it",
   "last_weeks": "Last five weeks",
@@ -171,7 +172,9 @@
       "shared_many_body": "New solvers: {{ count }}. The latest: {{ name }}.",
       "group_title": "New puzzle in {{ group }}",
       "group_body": "{{ name }} posted “{{ title }}”.",
-      "group_body_untitled": "{{ name }} posted a new puzzle."
+      "group_body_untitled": "{{ name }} posted a new puzzle.",
+      "last_call_catch_up_body": "Catch up {{ weekday }} to keep your {{ count }}-day streak."
     }
-  }
+  },
+  "caught_up": "caught up"
 }

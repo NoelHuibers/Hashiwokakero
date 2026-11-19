@@ -6,7 +6,8 @@ use leptos::server_fn::codec::Json;
 
 use super::HashiClient;
 use crate::model::{
-    DailyInfo, DailyStart, HallOfFame, Leaderboard, MonthBoard, MoveEvent, SubmitResult,
+    CatchUp, CatchUpResult, DailyInfo, DailyStart, HallOfFame, Leaderboard, MonthBoard, MoveEvent,
+    SubmitResult,
 };
 #[cfg(feature = "ssr")]
 use crate::server::{auth, blocks, daily, db};
@@ -244,6 +245,34 @@ fn rivals_told(user: i64, day: i64, result: &SubmitResult) {
             notify::rival_finished(&conn, user, day, now_ms()).await
         });
     }
+}
+
+/// The missed daily the current player can catch up with a streak save, `None` without an open
+/// gap (or a player). See `docs/streak-saves.md`.
+#[server(input = Json, client = HashiClient)]
+pub async fn load_catch_up() -> Result<Option<CatchUp>, ServerFnError> {
+    let conn = db::conn()?;
+    let Some(user) = auth::current_user(&conn).await? else {
+        return Ok(None);
+    };
+    daily::catch_up::offer(&conn, user.id, crate::server::now_ms()).await
+}
+
+/// Starts the catch-up of `day`, the oldest day of the player's open gap: its clock and its
+/// puzzle. Unranked, and free until the finish.
+#[server(input = Json, client = HashiClient)]
+pub async fn start_catch_up(day: i64) -> Result<CatchUp, ServerFnError> {
+    let (conn, user) = signed_in().await?;
+    daily::catch_up::start(&conn, user.id, day, crate::server::now_ms()).await
+}
+
+/// The solved board of a catch-up: the day counts for the streak and a save is spent, if the day
+/// can still be caught up (`E:catch_up_closed` if not, then nothing is spent).
+#[server(input = Json, client = HashiClient)]
+pub async fn finish_catch_up(day: i64, bridges: Vec<u8>) -> Result<CatchUpResult, ServerFnError> {
+    let received_at = crate::server::now_ms();
+    let (conn, user) = signed_in().await?;
+    daily::catch_up::finish(&conn, user.id, day, bridges, received_at).await
 }
 
 /// The ranking of a day, today if `day` is `None`.

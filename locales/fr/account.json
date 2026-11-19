@@ -15,7 +15,8 @@
     "best_streak_short": "Série",
     "month": "Ce mois-ci",
     "points": "Points",
-    "medals": "Médailles"
+    "medals": "Médailles",
+    "saves": "Jokers de série : {{ count }} sur {{ max }}. Chaque 7e jour d’affilée en donne un, et un joker rattrape un défi du jour manqué."
   },
   "public_profile": "Ton profil tel que les autres le voient",
   "last_weeks": "Les cinq dernières semaines",
@@ -171,7 +172,9 @@
       "shared_many_body": "Nouvelles résolutions : {{ count }}. La dernière par {{ name }}.",
       "group_title": "Nouvelle grille dans {{ group }}",
       "group_body": "{{ name }} a publié « {{ title }} ».",
-      "group_body_untitled": "{{ name }} a publié une nouvelle grille."
+      "group_body_untitled": "{{ name }} a publié une nouvelle grille.",
+      "last_call_catch_up_body": "Rattrape {{ weekday }} pour garder ta série de {{ count }} jours."
     }
-  }
+  },
+  "caught_up": "rattrapé"
 }

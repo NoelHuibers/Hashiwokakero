@@ -33,6 +33,8 @@ export interface SavedGame {
 export const PLAY_KEY = 'hashi.game.v2';
 export const SHARED_KEY = 'hashi.shared.v1';
 export const DAILY_KEY = 'hashi.daily.v1';
+/** A catch-up of a missed daily, apart from today's (src/pages/catch_up/state.rs). */
+export const CATCH_UP_KEY = 'hashi.catchup.v1';
 
 /** The edges of a puzzle in the order of `Board::new` (common/src/board.rs): the island pairs. */
 export function edges(puzzle: Puzzle): [number, number][] {

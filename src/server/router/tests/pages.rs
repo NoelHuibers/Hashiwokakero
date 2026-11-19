@@ -25,9 +25,10 @@ use crate::seo::{SITE_URL, og_image, rules_faq};
 use crate::server::contact::{MAX_MESSAGE, MIN_MESSAGE};
 
 /// Every route of the app with a URL to request it by.
-const PAGES: [(&str, &str); 30] = [
+const PAGES: [(&str, &str); 31] = [
     ("/", "/"),
     ("/play", "/play"),
+    ("/catch-up", "/catch-up"),
     ("/ranks", "/ranks"),
     ("/groups", "/groups"),
     ("/groups/{id}", "/groups/1"),
@@ -293,6 +294,16 @@ fn expected(route: &str, l: Locale) -> Expected {
             ]),
             absent: strings([td_string!(l, replay.locked.title)]),
             nav: Some("/groups"),
+            ..Expected::default()
+        },
+        // What can be caught up is the visitor's own: the browser asks
+        "/catch-up" => Expected {
+            title: Some(hashi(td_string!(l, daily.catch_up.meta_title))),
+            texts: strings([td_string!(l, daily.catch_up.today), loading]),
+            absent: strings([
+                td_string!(l, daily.catch_up.nothing_title),
+                td_string!(l, daily.catch_up.no_help),
+            ]),
             ..Expected::default()
         },
         "/replay/{day}" => Expected {

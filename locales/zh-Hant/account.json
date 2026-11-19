@@ -15,7 +15,8 @@
     "best_streak_short": "連勝",
     "month": "本月",
     "points": "積分",
-    "medals": "獎牌"
+    "medals": "獎牌",
+    "saves": "補簽卡：{{ count }} / {{ max }}。每連續 7 天獲得一張，一張可補上一道錯過的每日謎題。"
   },
   "public_profile": "別人看到的你的個人頁面",
   "last_weeks": "最近五週",
@@ -171,7 +172,9 @@
       "shared_many_body": "新的解題者：{{ count }}。最近一位：{{ name }}。",
       "group_title": "{{ group }} 有新謎題",
       "group_body": "{{ name }} 發布了「{{ title }}」。",
-      "group_body_untitled": "{{ name }} 發布了一道新謎題。"
+      "group_body_untitled": "{{ name }} 發布了一道新謎題。",
+      "last_call_catch_up_body": "補上{{ weekday }}的謎題，保住你{{ count }}天的連勝。"
     }
-  }
+  },
+  "caught_up": "已補簽"
 }

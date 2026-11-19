@@ -95,7 +95,8 @@
     "too_many_reports": "Já são denúncias suficientes por hoje, tente de novo amanhã.",
     "mail_unavailable": "No momento não é possível enviar e-mails daqui, então e-mails de recuperação e a redefinição de senha não funcionam.",
     "link_expired": "Este link expirou ou já foi usado.",
-    "email_taken": "Este endereço já é o e-mail de recuperação de outra conta. Remova-o de lá primeiro."
+    "email_taken": "Este endereço já é o e-mail de recuperação de outra conta. Remova-o de lá primeiro.",
+    "catch_up_closed": "Este desafio diário não pode mais ser recuperado. Nenhum coringa foi usado."
   },
   "solver": {
     "title": "Solver SAT",

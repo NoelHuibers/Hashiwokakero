@@ -95,7 +95,8 @@
     "too_many_reports": "That's enough reports for today, please try again tomorrow.",
     "mail_unavailable": "Mail can't be sent from here right now, so recovery emails and password resets don't work.",
     "link_expired": "This link has expired or was already used.",
-    "email_taken": "This address is already the recovery email of another account. Remove it there first."
+    "email_taken": "This address is already the recovery email of another account. Remove it there first.",
+    "catch_up_closed": "This daily can't be caught up any more. No save was spent."
   },
   "solver": {
     "title": "SAT Solver",

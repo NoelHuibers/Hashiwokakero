@@ -15,7 +15,8 @@
     "best_streak_short": "Racha",
     "month": "Este mes",
     "points": "Puntos",
-    "medals": "Medallas"
+    "medals": "Medallas",
+    "saves": "Comodines de racha: {{ count }} de {{ max }}. Cada 7.º día seguido ganas uno, y cada uno recupera un reto diario perdido."
   },
   "public_profile": "Tu perfil tal como lo ven los demás",
   "last_weeks": "Últimas cinco semanas",
@@ -171,7 +172,9 @@
       "shared_many_body": "Nuevas resoluciones: {{ count }}. La última, de {{ name }}.",
       "group_title": "Nuevo puzle en {{ group }}",
       "group_body": "{{ name }} publicó «{{ title }}».",
-      "group_body_untitled": "{{ name }} publicó un puzle nuevo."
+      "group_body_untitled": "{{ name }} publicó un puzle nuevo.",
+      "last_call_catch_up_body": "Recupera el {{ weekday }} para mantener tu racha de {{ count }} días."
     }
-  }
+  },
+  "caught_up": "recuperado"
 }

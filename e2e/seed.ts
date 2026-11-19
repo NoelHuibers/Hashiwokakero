@@ -653,6 +653,51 @@ export function seed(dbPath: string) {
   db.close();
 }
 
+/** The player of the catch-up spec, on a database of its own (`seedCatchUp`). */
+export const CATCH_UP_PLAYER = {
+  id: 1,
+  name: 'mika',
+  session: sessionFor('mika'),
+  /** Played the 15 days up to the day before yesterday: two saves (one every 7 days). */
+  streak: 15,
+};
+
+/**
+ * The catch-up spec's database: a player with a streak of two weeks, and yesterday missed. Saves
+ * count from a month back (`HASHI_SAVES_FROM`, `catchUpSavesFrom`). Yesterday's daily is
+ * [`RUNGS`], quick to build.
+ */
+export function seedCatchUp(dbPath: string) {
+  const db = new DatabaseSync(dbPath);
+  const today = Math.floor(Date.now() / MS_PER_DAY);
+  const p = CATCH_UP_PLAYER;
+  db.exec('BEGIN');
+  db.prepare('INSERT INTO users (id, username, name, created_at) VALUES (?, ?, ?, ?)').run(
+    p.id,
+    p.name,
+    p.name,
+    (today - 60) * MS_PER_DAY,
+  );
+  db.prepare(
+    'INSERT INTO sessions (token_hash, user_id, created_at, expires_at) VALUES (?, ?, ?, ?)',
+  ).run(sha256(p.session), p.id, Date.now(), Date.now() + 365 * MS_PER_DAY);
+  const attempt = db.prepare(
+    'INSERT INTO attempts (user_id, day, started_at, finished_at, hints, checks, time_ms) VALUES (?, ?, ?, ?, 0, 0, ?)',
+  );
+  for (let day = today - 1 - p.streak; day < today - 1; day++) {
+    const finished = day * MS_PER_DAY + 40_000_000;
+    attempt.run(p.id, day, finished - 95_000, finished, 95_000);
+  }
+  db.prepare(
+    "INSERT INTO dailies (day, difficulty, puzzle, solution, created_at) VALUES (?, 'easy', ?, ?, ?)",
+  ).run(today - 1, JSON.stringify(RUNGS), JSON.stringify(RUNGS_SOLUTION), Date.now());
+  db.exec('COMMIT');
+  db.close();
+}
+
+/** The first day of saves for the catch-up spec's server: a month back. */
+export const catchUpSavesFrom = () => Math.floor(Date.now() / MS_PER_DAY) - 30;
+
 function sha256(text: string) {
   return createHash('sha256').update(text).digest('hex');
 }

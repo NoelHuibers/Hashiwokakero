@@ -11,6 +11,7 @@ use crate::lang::script_font;
 use crate::pages::NotFound;
 use crate::pages::account::{AccountPage, ConfirmEmailPage, ForgotPasswordPage, ResetPasswordPage};
 use crate::pages::admin::AdminPage;
+use crate::pages::catch_up::CatchUpPage;
 use crate::pages::contact::ContactPage;
 use crate::pages::create::CreatePage;
 use crate::pages::daily::DailyPage;
@@ -147,6 +148,7 @@ pub fn App() -> impl IntoView {
                         <I18nRoute<Locale, _, _> view=Localized>
                             <Route path=path!("") view=DailyPage />
                             <Route path=path!("/play") view=PlayPage />
+                            <Route path=path!("/catch-up") view=CatchUpPage />
                             // Play's old address (`seo::MOVED_PAGES`)
                             <Route path=path!("/practice") view=MovedPage />
                             <Route path=path!("/ranks") view=RanksPage />

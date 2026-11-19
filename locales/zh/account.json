@@ -15,7 +15,8 @@
     "best_streak_short": "连胜",
     "month": "本月",
     "points": "积分",
-    "medals": "奖牌"
+    "medals": "奖牌",
+    "saves": "补签卡：{{ count }} / {{ max }}。每连续 7 天获得一张，一张可补上一道错过的每日谜题。"
   },
   "public_profile": "别人看到的你的主页",
   "last_weeks": "最近五周",
@@ -171,7 +172,9 @@
       "shared_many_body": "新的解题者：{{ count }}。最近一位：{{ name }}。",
       "group_title": "{{ group }} 有新谜题",
       "group_body": "{{ name }} 发布了“{{ title }}”。",
-      "group_body_untitled": "{{ name }} 发布了一道新谜题。"
+      "group_body_untitled": "{{ name }} 发布了一道新谜题。",
+      "last_call_catch_up_body": "补上{{ weekday }}的谜题，保住你{{ count }}天的连胜。"
     }
-  }
+  },
+  "caught_up": "已补签"
 }
