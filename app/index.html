@@ -11,7 +11,7 @@
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/manifest.webmanifest" />
     <!-- THEME_SCRIPT of src/app.rs, character for character (a test there compares them) -->
-    <script>try{var t=localStorage.getItem('hashi.theme');if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.classList.add('dark')}catch(e){}</script>
+    <script>try{var s=localStorage,c=document.documentElement.classList,t=s.getItem('hashi.theme'),d=new Date,m=d.getMonth();if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme: dark)').matches))c.add('dark');if((m===11||(m===0&&d.getDate()<7))&&s.getItem('hashi.winter')!=='off')c.add('winter')}catch(e){}</script>
     <!-- The system's bars over the page (style/tailwind.css): iOS's WKWebView reports the safe
          areas (the status bar, the Dynamic Island, the home indicator, the sides in landscape) as
          env(). Android's WebView doesn't, MainActivity.kt sets the variables on the element itself,

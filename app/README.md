@@ -386,7 +386,8 @@ On the website the server renders `app::shell`, whose `<head>` the static page h
 
 - the meta tags (charset, the viewport with `viewport-fit=cover`, author, color-scheme),
 - the icons and the web manifest,
-- `THEME_SCRIPT`, inline before the first paint, so night mode doesn't flash. The app's content
+- `THEME_SCRIPT`, inline before the first paint, so night mode doesn't flash (it also puts the
+  winter look on in its season). The app's content
   security policy allows it by its hash: `app_page_has_the_theme_script` in `src/app.rs` fails
   when the copy here differs from the constant, or when the page gets another inline script.
   Trunk doesn't minify the page (`minify = "never"`), which would rewrite it,

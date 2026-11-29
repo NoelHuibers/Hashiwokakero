@@ -18,7 +18,8 @@
     "to_day": "Switch to day 昼",
     "to_night": "Switch to night 夜",
     "day": "Day",
-    "night": "Night"
+    "night": "Night",
+    "winter": "Winter look"
   },
   "footer": {
     "tagline": "<em>build bridges</em>. Solved by SAT, played by you.",

@@ -1,8 +1,9 @@
 use leptos::prelude::*;
 
-use super::sprites::{PETAL, PixelSprite};
+use super::sprites::{PETAL, PixelSprite, SNOWFLAKE};
 
-/// 桜吹雪 a shower of pixel cherry blossom petals.
+/// 桜吹雪 a shower of pixel cherry blossom petals, in the winter look 吹雪 one of snowflakes
+/// (both are drawn, the stylesheet shows the season's).
 #[component]
 pub fn Petals(#[prop(default = 42)] count: usize) -> impl IntoView {
     // Deterministic pseudo random spread, so server and client render the same
@@ -25,7 +26,8 @@ pub fn Petals(#[prop(default = 42)] count: usize) -> impl IntoView {
             );
             view! {
                 <div class="petal" style=style aria-hidden="true">
-                    <PixelSprite art=&PETAL class="size-full" />
+                    <PixelSprite art=&PETAL class="size-full winter-hide" />
+                    <PixelSprite art=&SNOWFLAKE class="size-full winter-only" />
                 </div>
             }
         })

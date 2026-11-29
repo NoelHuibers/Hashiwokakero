@@ -61,6 +61,11 @@ pub(super) fn palette(css: &str) -> String {
             let _ = write!(out, ".px-{name}{{fill:{colour}}}");
         }
     }
+    // Art the boards draw twice (`.px-summer`, `.px-winter`): the images never show the winter
+    // look, they are cached and shared long after it
+    for (season, visibility) in [("summer", "visible"), ("winter", "hidden")] {
+        let _ = write!(out, ".px-{season}{{visibility:{visibility}}}");
+    }
     if let Some(colour) = block(css, ".island .num").find_map(fill) {
         let _ = write!(out, ".num{{fill:{colour}}}");
     }

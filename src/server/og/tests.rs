@@ -251,6 +251,9 @@ fn the_board_is_the_sites_in_its_colours() {
     assert!(css.contains(".num{fill:#3e6b12}"), "{css}");
     assert!(css.contains(".px-sea{fill:#59acd0}"), "{css}");
     assert!(css.contains(".px-o{fill:#2b2420}"), "{css}");
+    // Never the winter look: its pine stays hidden, the grass green
+    assert!(css.contains(".px-winter{visibility:hidden}"), "{css}");
+    assert!(css.contains(".px-g{fill:#8cc45f}"), "{css}");
 
     let art = &*SITE_BOARD;
     assert!(!art.content.contains("<!>"));
