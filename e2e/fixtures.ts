@@ -10,7 +10,26 @@ export { expect };
 /** The server of the running test's project, see `VISUAL_URL`. */
 const site = () => test.info().project.use.baseURL ?? BASE_URL;
 
-export const test = base.extend<{ problems: string[] }>({
+export const test = base.extend<{ problems: string[]; winter: boolean; season: undefined }>({
+  // The winter look (src/state/settings.rs) comes with the calendar: from December to early
+  // January every page would look different, the screenshots too. So the tests turn it off the
+  // way a visitor does, except those about it (`test.use({ winter: true })`, winter.spec.ts).
+  winter: [false, { option: true }],
+  season: [
+    async ({ context, winter }, use) => {
+      if (!winter) {
+        await context.addInitScript(() => {
+          try {
+            localStorage.setItem('hashi.winter', 'off');
+          } catch {
+            // A page without storage (about:blank)
+          }
+        });
+      }
+      await use(undefined);
+    },
+    { auto: true },
+  ],
   // Collected while the test runs and checked after it. A test that expects an error removes
   // it, see `allow`.
   problems: [

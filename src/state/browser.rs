@@ -64,13 +64,12 @@ pub fn store<T: Serialize>(key: &str, value: &T) {
     }
 }
 
-/// A value kept as it is, not as JSON: the theme (read by the page's script before the WASM
-/// runs), the app's session token.
+/// A value kept as it is, not as JSON: the theme and the winter look (read by the page's script
+/// before the WASM runs), the app's session token.
 pub(crate) fn store_raw(key: &str, value: &str) {
     storage::set(key, value);
 }
 
-#[cfg(any(feature = "csr", test))]
 pub(crate) fn load_raw(key: &str) -> Option<String> {
     storage::get(key)
 }

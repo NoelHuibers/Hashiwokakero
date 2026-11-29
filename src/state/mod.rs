@@ -24,12 +24,10 @@ use leptos::prelude::*;
 
 pub use auth::Auth;
 pub use blocks::Blocks;
-#[cfg(any(feature = "csr", test))]
-pub(crate) use browser::load_raw;
 #[cfg(any(feature = "browser", test))]
 pub(crate) use browser::remove_item;
-pub(crate) use browser::store_raw;
 pub use browser::{device_id, download, format_time, load, random_seed, store};
+pub(crate) use browser::{load_raw, store_raw};
 pub use editor::Editor;
 pub use errors::{note_error, recent_errors};
 pub use game::{DailyGame, Game, Snapshot, Source, Status, step_bridge};
@@ -45,6 +43,7 @@ const DAILY_KEY: &str = "hashi.daily.v1";
 const EDITOR_KEY: &str = "hashi.editor.v2";
 const SOLVER_KEY: &str = "hashi.solver.v2";
 const THEME_KEY: &str = "hashi.theme";
+const WINTER_KEY: &str = "hashi.winter";
 const SOUND_KEY: &str = "hashi.sound";
 const MUSIC_KEY: &str = "hashi.music";
 
@@ -89,6 +88,11 @@ pub fn provide_state() {
                 .document_element()
                 .is_some_and(|el| el.class_list().contains("dark")),
         );
+        // The page's script went by the same two, see `settings::winter_season`
+        settings.winter_season.set(winter_season_now());
+        settings
+            .winter
+            .set(load_raw(WINTER_KEY).as_deref() != Some("off"));
         if let Some(sound) = load::<bool>(SOUND_KEY) {
             settings.sound.set(sound);
         }
@@ -162,6 +166,21 @@ pub fn provide_state() {
         dark
     });
 
+    Effect::new(move |prev: Option<bool>| {
+        let winter = settings.winter.get();
+        if prev.is_some() {
+            if let Some(el) = document().document_element() {
+                let _ = if winter && settings.winter_season.get_untracked() {
+                    el.class_list().add_1("winter")
+                } else {
+                    el.class_list().remove_1("winter")
+                };
+            }
+            store_raw(WINTER_KEY, if winter { "on" } else { "off" });
+        }
+        winter
+    });
+
     // Win detection
     for g in [game, daily] {
         Effect::new(move |_| {
@@ -204,4 +223,10 @@ pub fn provide_state() {
 #[cfg(feature = "csr")]
 pub fn saved_daily() -> Option<(Puzzle, Source, Status)> {
     game::saved(DAILY_KEY)
+}
+
+/// Whether today is in the winter look's season on this device's calendar.
+fn winter_season_now() -> bool {
+    let today = js_sys::Date::new_0();
+    settings::winter_season(today.get_month() + 1, today.get_date())
 }

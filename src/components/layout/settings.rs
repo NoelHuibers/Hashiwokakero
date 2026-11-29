@@ -1,5 +1,5 @@
-//! The settings pop-up for sound, music and (on phones) day or night, with the way to the
-//! account's notification settings.
+//! The settings pop-up for sound, music, the winter look in its season and (on phones) day or
+//! night, with the way to the account's notification settings.
 
 use leptos::prelude::*;
 use leptos_router::components::A;
@@ -99,6 +99,17 @@ pub fn SettingsButton() -> impl IntoView {
                             aria_label=Signal::derive(move || t_string!(i18n, common.theme.toggle).to_string())
                         />
                     </label>
+                    // Only in its season, see `state::Settings`
+                    <Show when=move || settings.winter_season.get()>
+                        <label class="flex min-h-10 cursor-pointer items-center justify-between gap-3 text-sm font-medium">
+                            {t!(i18n, common.theme.winter)}
+                            <Switch
+                                checked=settings.winter
+                                thumb=Signal::stored("冬")
+                                aria_label=Signal::derive(move || t_string!(i18n, common.theme.winter).to_string())
+                            />
+                        </label>
+                    </Show>
                     <label class="flex min-h-10 cursor-pointer items-center justify-between gap-3 text-sm font-medium">
                         {t!(i18n, common.audio.sound)}
                         <Switch

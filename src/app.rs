@@ -30,8 +30,9 @@ use crate::pages::rules::RulesPage;
 use crate::pages::shares::SharedPuzzle;
 use crate::state::provide_state;
 
-/// Applies the saved (or system) colour scheme before the first paint, so night mode doesn't flash.
-const THEME_SCRIPT: &str = "try{var t=localStorage.getItem('hashi.theme');if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.classList.add('dark')}catch(e){}";
+/// Applies the saved (or system) colour scheme before the first paint, so night mode doesn't
+/// flash, and the winter look in its season unless it was turned off (`state::Settings`).
+const THEME_SCRIPT: &str = "try{var s=localStorage,c=document.documentElement.classList,t=s.getItem('hashi.theme'),d=new Date,m=d.getMonth();if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme: dark)').matches))c.add('dark');if((m===11||(m===0&&d.getDate()<7))&&s.getItem('hashi.winter')!=='off')c.add('winter')}catch(e){}";
 
 pub fn shell(options: LeptosOptions) -> impl IntoView {
     view! {

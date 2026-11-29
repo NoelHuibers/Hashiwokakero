@@ -32,6 +32,10 @@ const ISLAND: [&str; 16] = [
 pub const PINE: [&str; 7] = [
     "..T..", ".TtT.", "TTtTT", ".TTT.", "TTTTT", "..b..", "..b..",
 ];
+/// The pine of the winter look, snow on its branches.
+pub const PINE_SNOW: [&str; 7] = [
+    "..f..", ".fTF.", "TTtTT", ".ffF.", "TTTTT", "..b..", "..b..",
+];
 pub const SAKURA: [&str; 6] = [".kkk.", "kKkkk", "kkkKk", ".kKk.", "..b..", "..b.."];
 pub const TORII: [&str; 5] = ["rrrrrr", ".R..R.", ".rrrr.", ".r..r.", ".r..r."];
 pub const LANTERN: [&str; 5] = [".NN.", "NNNN", ".yn.", ".nn.", "nNNn"];
@@ -44,6 +48,11 @@ pub const PENNANT: [&str; 7] = [
 
 /// Sakura petal for the celebration, 6×6.
 pub const PETAL: [&str; 6] = ["..kk..", ".kkkk.", "kkKkkk", "kkkKkk", ".kkkk.", "..kk.."];
+
+/// A snowflake, the winter look's petal, 7×7.
+pub const SNOWFLAKE: [&str; 7] = [
+    "...f...", ".f.f.f.", "..fFf..", "fffFfff", "..fFf..", ".f.f.f.", "...f...",
+];
 
 /// A small boat for the hero banner, 16×8.
 pub const BOAT: [&str; 9] = [
@@ -187,8 +196,14 @@ pub fn BoardDefs() -> impl IntoView {
             <symbol id="isl" overflow="visible">
                 <PixelArt art=&ISLAND />
             </symbol>
+            // Drawn twice, the stylesheet shows the one of the season
             <symbol id="d-pine" overflow="visible">
-                <PixelArt art=&PINE x=10 y=-4 />
+                <g class="px-summer">
+                    <PixelArt art=&PINE x=10 y=-4 />
+                </g>
+                <g class="px-winter">
+                    <PixelArt art=&PINE_SNOW x=10 y=-4 />
+                </g>
             </symbol>
             <symbol id="d-sakura" overflow="visible">
                 <PixelArt art=&SAKURA x=10 y=-3 />

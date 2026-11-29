@@ -18,7 +18,8 @@
     "to_day": "昼モードにする",
     "to_night": "夜モードにする",
     "day": "ライト",
-    "night": "ダーク"
+    "night": "ダーク",
+    "winter": "冬の装い"
   },
   "footer": {
     "tagline": "<em>橋をかけろ</em>。SATで解かれ、あなたが遊ぶ。",

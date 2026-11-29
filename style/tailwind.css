@@ -11,6 +11,7 @@
 /*  Theme: traditional Japanese colours on shadcn's variable names     */
 /*  昼 day: washi paper, sumi ink, shu vermillion                       */
 /*  夜 night: ai indigo sky, paper lanterns                             */
+/*  冬 winter: snow on the islands, by day and by night (see below)    */
 /* ------------------------------------------------------------------ */
 
 :root {
@@ -88,6 +89,8 @@
   --px-stone: #a7a39a;
   --px-stone-dark: #6f6b63;
   --px-trunk: #6b4226;
+  --px-snow: #ffffff;
+  --px-snow-shade: #b3cbdd;
 
   --washi-fiber: rgb(120 90 50 / 0.07);
   --wave-line: rgb(31 78 121 / 0.09);
@@ -195,6 +198,8 @@ html:is([lang="hi"], [lang="th"]) [class*="tracking-"] {
   --px-blossom-dark: #b8607d;
   --px-stone: #8a8780;
   --px-stone-dark: #57544f;
+  --px-snow: #eef4fb;
+  --px-snow-shade: #8ea5c0;
 
   --washi-fiber: rgb(200 220 255 / 0.035);
   --wave-line: rgb(169 205 242 / 0.06);
@@ -218,6 +223,38 @@ html:is([lang="hi"], [lang="th"]) [class*="tracking-"] {
   --nakama-9: #a9b4c4;
   --nakama-10: #74c08b;
   --nakama-11: #e8799f;
+}
+
+/* 冬 The winter look, from the first of December to the sixth of January on the visitor's
+   calendar unless they turn it off in the settings (`winter` on <html>, set by THEME_SCRIPT in
+   src/app.rs before the first paint, see state::Settings). It lies on top of day and night:
+   snow on the islands and their trees, a colder sea, snow falling behind the page and, for a
+   solved puzzle, snowflakes instead of petals. The colours of the page stay the theme's. */
+.winter {
+  /* Read by the sprites' px- classes before the theme's grass and blossom. Inherited, as the
+     boards draw their islands with <use>, where no selector reaches from outside. */
+  --art-grass: #deebf5;
+  --art-grass-light: var(--px-snow);
+  --art-grass-dark: var(--px-snow-shade);
+  --art-blossom: var(--px-snow);
+  --art-blossom-dark: var(--px-snow-shade);
+  --art-summer: hidden;
+  --art-winter: visible;
+  --snowfall: rgb(104 138 176 / 0.34);
+
+  --px-sea: #74b4d4;
+  --px-sea-light: #c3e5f3;
+  --px-sea-deep: #5598bd;
+  --px-foam: #ffffff;
+}
+.dark.winter {
+  --art-grass: #d3dfec;
+  --snowfall: rgb(226 238 255 / 0.4);
+
+  --px-sea: #224f78;
+  --px-sea-light: #5f93bd;
+  --px-sea-deep: #183d60;
+  --px-foam: #a9cfea;
 }
 
 @theme inline {
@@ -575,9 +612,9 @@ html:is([lang="hi"], [lang="th"]) [class*="tracking-"] {
 }
 
 .px-o { fill: var(--px-ink); }
-.px-g { fill: var(--isl-grass, var(--px-grass)); }
-.px-l { fill: var(--isl-grass-light, var(--px-grass-light)); }
-.px-G { fill: var(--isl-grass-dark, var(--px-grass-dark)); }
+.px-g { fill: var(--isl-grass, var(--art-grass, var(--px-grass))); }
+.px-l { fill: var(--isl-grass-light, var(--art-grass-light, var(--px-grass-light))); }
+.px-G { fill: var(--isl-grass-dark, var(--art-grass-dark, var(--px-grass-dark))); }
 .px-s { fill: var(--px-sand); }
 .px-S { fill: var(--px-sand-dark); }
 .px-P { fill: var(--isl-plate, var(--px-plate)); }
@@ -586,8 +623,8 @@ html:is([lang="hi"], [lang="th"]) [class*="tracking-"] {
 .px-T { fill: var(--px-pine); }
 .px-t { fill: var(--px-pine-light); }
 .px-b { fill: var(--px-trunk); }
-.px-k { fill: var(--px-blossom); }
-.px-K { fill: var(--px-blossom-dark); }
+.px-k { fill: var(--art-blossom, var(--px-blossom)); }
+.px-K { fill: var(--art-blossom-dark, var(--px-blossom-dark)); }
 .px-r { fill: var(--px-shu); }
 .px-R { fill: var(--px-shu-dark); }
 .px-y { fill: var(--px-gold); }
@@ -603,6 +640,25 @@ html:is([lang="hi"], [lang="th"]) [class*="tracking-"] {
 .px-shu-light { fill: var(--px-shu-light); }
 .px-shu-dark { fill: var(--px-shu-dark); }
 .px-gold { fill: var(--px-gold); }
+/* Snow: the flakes of a solved puzzle, the caps of the winter pine */
+.px-f { fill: var(--px-snow); }
+.px-F { fill: var(--px-snow-shade); }
+/* In winter the grass lies under snow and the cherry trees carry it instead of blossoms
+   (`--art-*`). A solved island keeps its green plate, not its brighter grass. */
+.winter .island.done {
+  --isl-grass: var(--art-grass);
+}
+/* Art drawn twice, for winter and for the rest of the year: inside the boards' symbols by
+   visibility, which inherits into a <use>, in the page by display */
+.px-summer { visibility: var(--art-summer, visible); }
+.px-winter { visibility: var(--art-winter, hidden); }
+.winter-only,
+.winter .winter-hide {
+  display: none;
+}
+.winter .winter-only {
+  display: block;
+}
 
 .island {
   cursor: pointer;
@@ -1104,6 +1160,49 @@ tr:hover .hanko-pick,
   to { margin-left: 24px; }
 }
 
+/* 雪 Snow falling behind the page in winter: two layers of dots, the near one larger and
+   faster. Under everything (cards and boards cover it), moved by transform alone, each layer a
+   tile taller than the screen and falling by exactly that tile, so the loop has no seam. */
+.winter body::before,
+.winter body::after {
+  content: "";
+  position: fixed;
+  inset: calc(-1 * var(--tile)) 0 0;
+  z-index: -1;
+  pointer-events: none;
+  background-size: var(--tile) var(--tile);
+  animation: snowfall var(--fall) linear infinite;
+}
+.winter body::before {
+  --tile: 260px;
+  --fall: 34s;
+  background-image:
+    radial-gradient(circle at 12% 18%, var(--snowfall) 0 1.5px, transparent 2px),
+    radial-gradient(circle at 47% 6%, var(--snowfall) 0 1px, transparent 1.5px),
+    radial-gradient(circle at 81% 31%, var(--snowfall) 0 1.5px, transparent 2px),
+    radial-gradient(circle at 29% 57%, var(--snowfall) 0 1px, transparent 1.5px),
+    radial-gradient(circle at 66% 71%, var(--snowfall) 0 1.5px, transparent 2px),
+    radial-gradient(circle at 93% 88%, var(--snowfall) 0 1px, transparent 1.5px),
+    radial-gradient(circle at 8% 84%, var(--snowfall) 0 1px, transparent 1.5px);
+}
+.winter body::after {
+  --tile: 380px;
+  --fall: 21s;
+  background-image:
+    radial-gradient(circle at 22% 12%, var(--snowfall) 0 2.5px, transparent 3px),
+    radial-gradient(circle at 71% 38%, var(--snowfall) 0 2px, transparent 2.5px),
+    radial-gradient(circle at 41% 66%, var(--snowfall) 0 2.5px, transparent 3px),
+    radial-gradient(circle at 88% 79%, var(--snowfall) 0 2px, transparent 2.5px),
+    radial-gradient(circle at 6% 47%, var(--snowfall) 0 2px, transparent 2.5px);
+}
+@keyframes snowfall {
+  to { transform: translateY(var(--tile)); }
+}
+/* The flakes of a solved puzzle: white on washi paper needs an edge */
+.winter .petal {
+  filter: drop-shadow(0 0 1px rgb(40 80 130 / 0.7));
+}
+
 /* A little boat sailing across its container (an @container), from just off the left edge to
    just off the right one, then again. Left to right in every language, the boat faces right. */
 @keyframes drift {
@@ -1161,6 +1260,7 @@ tr:hover .hanko-pick,
 
 @media (prefers-reduced-motion: reduce) {
   .petal, .drift, .bob, .island.over, .island .sel,
+  .winter body::before, .winter body::after,
   .bridge.pop, .bridge.wrong, .bridge.hint, .blocked-x, .terminal.busy,
   .hanko-press, .hanko-press::after,
   .river-flow, .plank-new, .river-drift, .river-twinkle,
