@@ -2195,7 +2195,8 @@ async fn shared_hundredths_agree_across_boards_rewards_and_raw_records() {
                 .unwrap(),
             1
         );
-        let profile = stats(&conn, id).await.unwrap();
+        // As of that day: it would drop out of the recent results a few weeks after it
+        let profile = stats::stats_on(&conn, id, day).await.unwrap();
         assert_eq!(
             profile.recent.iter().find(|d| d.day == day).unwrap().rank,
             Some(1)
