@@ -889,6 +889,29 @@ mod tests {
     }
 
     #[test]
+    fn phoenix_needs_a_cleared_board_and_the_podium_once_the_day_is_over() {
+        let day = LAUNCH_DAY + 10;
+        let cleared = |place| Solve {
+            run: Run {
+                cleared: true,
+                ..Run::default()
+            },
+            ..solve(day, place, 9)
+        };
+        assert!(earns(vec![cleared(1)], Stamp::Phoenix));
+        assert!(earns(vec![cleared(3)], Stamp::Phoenix));
+        assert!(!earns(vec![cleared(4)], Stamp::Phoenix));
+        assert!(!earns(vec![solve(day, 1, 9)], Stamp::Phoenix));
+        // The place can still change while the day runs
+        let record = Record {
+            solves: vec![cleared(1)],
+            ..Record::default()
+        };
+        assert!(!record.earned(day).contains(&Stamp::Phoenix));
+        assert!(record.earned(day + 1).contains(&Stamp::Phoenix));
+    }
+
+    #[test]
     fn times_and_days() {
         assert!(palindrome(82_100)); // 1:22.1
         assert!(palindrome(741_000)); // 12:21

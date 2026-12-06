@@ -16,7 +16,15 @@ use crate::server::db::db_err;
 const RECENT_DAYS: i64 = 35;
 
 pub async fn stats(conn: &Connection, user: i64) -> Result<UserStats, ServerFnError> {
-    let today = today();
+    stats_on(conn, user, today()).await
+}
+
+/// [`stats`] as of `today`, which the recent results and the streak count back from.
+pub(super) async fn stats_on(
+    conn: &Connection,
+    user: i64,
+    today: i64,
+) -> Result<UserStats, ServerFnError> {
     let saves_from = saves_from();
     let days = days_of(conn, user, saves_from).await?;
     let streak = days.state(today, saves_from);

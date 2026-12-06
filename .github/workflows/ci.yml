@@ -315,7 +315,10 @@ jobs:
     name: E2E shard
     needs: [build, build-browser]
     runs-on: ubuntu-24.04
-    timeout-minutes: 20
+    # The daily tests play the real day's daily with hints, which gets bigger towards Sunday:
+    # shard 1 takes about 10 minutes on a weekday, 14 to 18 on a Sunday, and on 2026-11-29 and
+    # 2026-12-06 its Oni ran past 20 minutes, which cancelled the deploy of main
+    timeout-minutes: 30
     strategy:
       # The other shard finishes, the report has every failure
       fail-fast: false
