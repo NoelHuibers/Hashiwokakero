@@ -63,7 +63,7 @@
     "@fontsource/kaisei-decol": "^5.3.1",
     "@playwright/test": "^1.65.1",
     "@tailwindcss/cli": "^4.3.5",
-    "@types/node": "26.6.6",
+    "@types/node": "26.6.11",
     "@types/subset-font": "2.3.0",
     "subset-font": "^2.9.0",
     "tailwindcss": "^4.3.5",
