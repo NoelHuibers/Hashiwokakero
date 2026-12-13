@@ -53,7 +53,7 @@
     "@biomejs/biome": "2.6.8",
     "@fontsource-variable/murecho": "^5.3.1",
     "@fontsource-variable/noto-sans-arabic": "^5.3.0",
-    "@fontsource-variable/noto-sans-devanagari": "^5.3.0",
+    "@fontsource-variable/noto-sans-devanagari": "^5.3.2",
     "@fontsource-variable/noto-sans-kr": "^5.3.1",
     "@fontsource-variable/noto-sans-sc": "^5.3.1",
     "@fontsource-variable/noto-sans-tc": "^5.3.1",
