@@ -176,8 +176,8 @@ importers:
         specifier: ^5.3.0
         version: 5.3.0
       '@fontsource-variable/noto-sans-devanagari':
-        specifier: ^5.3.0
-        version: 5.3.0
+        specifier: ^5.3.2
+        version: 5.3.2
       '@fontsource-variable/noto-sans-kr':
         specifier: ^5.3.1
         version: 5.3.1
@@ -304,8 +304,8 @@ packages:
   '@fontsource-variable/noto-sans-arabic@5.3.0':
     resolution: {integrity: sha512-Rz8+DBzza3//cmN+DBQajJhx3x+Dx12eUgnQsTOgPWbOT0+In6APmE8z4I/QQnUWfAx+s8l93+60qDT5vJH1sA==}
 
-  '@fontsource-variable/noto-sans-devanagari@5.3.0':
-    resolution: {integrity: sha512-52XBcJS3jRvZ5ugFXJvdKgffXPYnN08LeodXkgCbepOdMKVRVTQu1yj071cq8S3zmUwT6w6XKKXRSQlQkwwNNg==}
+  '@fontsource-variable/noto-sans-devanagari@5.3.2':
+    resolution: {integrity: sha512-ofAB91kO8Nxt/FbV7GPXBN/KLSC9Gi49/b13jbLMmhYeSxxK+LyAVfiYigFtm0WE0VwAuAv5UMYK5dYxvhjWCQ==}
 
   '@fontsource-variable/noto-sans-kr@5.3.1':
     resolution: {integrity: sha512-f5aty6Qgk2LVU5TjCtXHxiYHqUWYW8f75ll0Chn8ucCqoOlIomcACUwf1V47yUt6wTdWZiGr3dcbQk+zlOspMA==}
@@ -1006,7 +1006,7 @@ snapshots:
 
   '@fontsource-variable/noto-sans-arabic@5.3.0': {}
 
-  '@fontsource-variable/noto-sans-devanagari@5.3.0': {}
+  '@fontsource-variable/noto-sans-devanagari@5.3.2': {}
 
   '@fontsource-variable/noto-sans-kr@5.3.1': {}
 
