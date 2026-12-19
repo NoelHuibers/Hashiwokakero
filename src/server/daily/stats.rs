@@ -321,6 +321,15 @@ pub async fn cached_profile(user: i64) -> Result<Option<PlayerProfile>, ServerFn
     profile_with_cache(&PROFILES, &conn, user).await
 }
 
+/// [`cached_profile`] of the database of `conn` (a test's own).
+#[cfg(test)]
+pub(super) async fn cached_profile_of(
+    conn: &Connection,
+    user: i64,
+) -> Result<Option<PlayerProfile>, ServerFnError> {
+    profile_with_cache(&PROFILES, conn, user).await
+}
+
 async fn profile_with_cache(
     cache: &ProfileCache,
     conn: &Connection,

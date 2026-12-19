@@ -1,6 +1,9 @@
 //! The daily puzzle: one per UTC day, the same for everyone, timed by the server.
 
 mod attempt;
+pub mod catch_up;
+#[cfg(test)]
+mod catch_up_tests;
 mod fame;
 mod leaderboard;
 mod rivals;

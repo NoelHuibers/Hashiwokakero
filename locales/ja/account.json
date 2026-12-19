@@ -15,7 +15,8 @@
     "best_streak_short": "連続",
     "month": "今月",
     "points": "ポイント",
-    "medals": "メダル"
+    "medals": "メダル",
+    "saves": "連続記録の救済：{{ max }}つ中{{ count }}つ。7日連続ごとに1つもらえて、1つで逃したデイリーをあとから解けます。"
   },
   "public_profile": "ほかの人から見たあなたのプロフィール",
   "last_weeks": "最近の5週間",
@@ -171,7 +172,9 @@
       "shared_many_body": "新しく解いた人：{{ count }}人。最新：{{ name }}さん。",
       "group_title": "{{ group }}に新しい課題",
       "group_body": "{{ name }}さんが「{{ title }}」を投稿しました。",
-      "group_body_untitled": "{{ name }}さんが新しい課題を投稿しました。"
+      "group_body_untitled": "{{ name }}さんが新しい課題を投稿しました。",
+      "last_call_catch_up_body": "{{ weekday }}のデイリーを解いて、{{ count }}日の連続記録をつなぎましょう。"
     }
-  }
+  },
+  "caught_up": "補習"
 }

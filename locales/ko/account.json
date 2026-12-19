@@ -15,7 +15,8 @@
     "best_streak_short": "연속",
     "month": "이번 달",
     "points": "포인트",
-    "medals": "메달"
+    "medals": "메달",
+    "saves": "연속 기록 보호권: {{ max }}개 중 {{ count }}개. 7일 연속으로 풀 때마다 1개를 받고, 1개로 놓친 데일리를 풀 수 있어요."
   },
   "public_profile": "다른 사람에게 보이는 내 프로필",
   "last_weeks": "최근 5주",
@@ -171,7 +172,9 @@
       "shared_many_body": "새로 푼 사람: {{ count }}명. 최근: {{ name }} 님.",
       "group_title": "{{ group }}에 새 퍼즐",
       "group_body": "{{ name }} 님이 “{{ title }}”을(를) 올렸어요.",
-      "group_body_untitled": "{{ name }} 님이 새 퍼즐을 올렸어요."
+      "group_body_untitled": "{{ name }} 님이 새 퍼즐을 올렸어요.",
+      "last_call_catch_up_body": "{{ weekday }} 데일리를 풀고 {{ count }}일 연속 기록을 이어 가세요."
     }
-  }
+  },
+  "caught_up": "보충함"
 }

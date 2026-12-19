@@ -208,6 +208,41 @@ pub struct Leaderboard {
     pub finishers: i64,
 }
 
+/// The missed daily a player can catch up now (see `docs/streak-saves.md`): the oldest day of
+/// their open gap, their streak and saves, and its puzzle once they started.
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
+pub struct CatchUp {
+    /// The day to catch up: the first of `missed`.
+    pub day: i64,
+    pub difficulty: Difficulty,
+    /// The streak the catch-up keeps going (the current streak, the open gap left out).
+    pub streak: i64,
+    /// Saves held now, the catch-up spends one at its finish.
+    pub saves: i64,
+    /// The open gap, oldest first.
+    pub missed: Vec<i64>,
+    /// Only once the catch-up is started.
+    pub puzzle: Option<Puzzle>,
+    /// When the catch-up was started (server clock), `None` before.
+    pub started_at: Option<i64>,
+    pub server_now: i64,
+}
+
+/// A finished catch-up: the player's own time, unranked, and their streak with the day in it.
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
+pub struct CatchUpResult {
+    pub day: i64,
+    pub time_ms: i64,
+    /// The current streak now.
+    pub streak: i64,
+    /// Saves left.
+    pub saves: i64,
+    /// What is left of the open gap, oldest first (a second missed day).
+    pub missed: Vec<i64>,
+    /// Stamps earned with it (the streak ones), to announce.
+    pub stamps: Vec<Stamp>,
+}
+
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
 pub struct DayResult {
     pub day: i64,

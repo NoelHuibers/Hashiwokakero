@@ -15,7 +15,8 @@
     "best_streak_short": "สตรีค",
     "month": "เดือนนี้",
     "points": "แต้ม",
-    "medals": "เหรียญ"
+    "medals": "เหรียญ",
+    "saves": "สิทธิ์กู้สตรีค: {{ count }} จาก {{ max }} ทุกวันที่ 7 ติดต่อกันจะได้ 1 ครั้ง และ 1 ครั้งใช้ตามแก้ปริศนารายวันที่พลาดได้"
   },
   "public_profile": "โปรไฟล์ของคุณในมุมมองของคนอื่น",
   "last_weeks": "ห้าสัปดาห์ล่าสุด",
@@ -171,7 +172,9 @@
       "shared_many_body": "ผู้แก้ใหม่: {{ count }} คนล่าสุด: {{ name }}",
       "group_title": "ปริศนาใหม่ใน {{ group }}",
       "group_body": "{{ name }} โพสต์ “{{ title }}”",
-      "group_body_untitled": "{{ name }} โพสต์ปริศนาใหม่"
+      "group_body_untitled": "{{ name }} โพสต์ปริศนาใหม่",
+      "last_call_catch_up_body": "ตามแก้ปริศนาวัน{{ weekday }} เพื่อรักษาสตรีค {{ count }} วันของคุณ"
     }
-  }
+  },
+  "caught_up": "ตามแก้แล้ว"
 }

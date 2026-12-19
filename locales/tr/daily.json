@@ -88,5 +88,25 @@
     "submit_pending": "Sonucunuz kaydediliyor…",
     "submit_error": "Sonucunuz doğrulanamadı. Çözülmüş tahtanız güvende. Kontrol edip kaydetmek için tekrar deneyin.",
     "submit_retry": "Sonucu yeniden dene"
+  },
+  "catch_up": {
+    "offer_title": "Kaçırılan gün: {{ weekday }}",
+    "offer_text": "Serini ({{ count }} gün) korumak için telafi et. Sıralama dışıdır ve bitirmek bir kurtarma hakkı harcar.",
+    "offer_last": "Son şans: yalnızca bir sonraki günlük bulmacaya kadar telafi edilebilir.",
+    "offer_button": "Telafi et",
+    "saves": "Kurtarma hakları",
+    "badge": "Telafi · sıralama dışı",
+    "cover_title": "Telafi: {{ weekday }}",
+    "cover_lead": "Kaçırdığın günlük bulmaca, saat sunucuda işler. Süreni yalnızca sen görürsün: sıra yok, puan yok. Bitirdiğinde bir kurtarma hakkı harcanır ve gün serine sayılır.",
+    "no_help": "Telafide ipucu, kontrol ve pes etmek yok. Çıkmak bir şeye mal olmaz.",
+    "nothing_title": "Telafi edilecek bir şey yok",
+    "nothing_text": "Üst üste her 7. gün bir seri kurtarma hakkı kazandırır. Onunla kaçırılan bir günlük bulmaca iki gün içinde telafi edilebilir.",
+    "today": "Günün köprüsü",
+    "done_title": "Seri kurtarıldı!",
+    "done_text": "{{ weekday }} serine sayıldı: artık {{ count }} gün.",
+    "saves_left": "Kalan kurtarma hakları",
+    "next": "Bunu da telafi et: {{ weekday }}",
+    "closed_title": "Telafi için çok geç",
+    "meta_title": "Kaçırılan günlük bulmacayı telafi et"
   }
 }

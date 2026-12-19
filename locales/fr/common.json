@@ -95,7 +95,8 @@
     "too_many_reports": "Ça fait assez de signalements pour aujourd’hui, réessaie demain.",
     "mail_unavailable": "Impossible d’envoyer des e-mails d’ici pour le moment : les e-mails de récupération et la réinitialisation du mot de passe ne fonctionnent pas.",
     "link_expired": "Ce lien a expiré ou a déjà été utilisé.",
-    "email_taken": "Cette adresse est déjà l’e-mail de récupération d’un autre compte. Retire-la d’abord de celui-ci."
+    "email_taken": "Cette adresse est déjà l’e-mail de récupération d’un autre compte. Retire-la d’abord de celui-ci.",
+    "catch_up_closed": "Ce défi du jour ne peut plus être rattrapé. Aucun joker n’a été utilisé."
   },
   "solver": {
     "title": "Solveur SAT",

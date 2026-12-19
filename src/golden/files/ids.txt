@@ -149,6 +149,7 @@ error RaceTooFew race_too_few
 error RaceNotJoined race_not_joined
 error RaceNotRunning race_not_running
 error RaceDone race_done
+error CatchUpClosed catch_up_closed
 hanko Fast fast
 hanko Wow wow
 hanko Close close

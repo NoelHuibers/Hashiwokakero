@@ -15,7 +15,8 @@
     "best_streak_short": "Seria",
     "month": "Ten miesiąc",
     "points": "Punkty",
-    "medals": "Medale"
+    "medals": "Medale",
+    "saves": "Koła ratunkowe serii: {{ count }} z {{ max }}. Co 7. dzień z rzędu dostajesz jedno, a każde pozwala nadrobić ominiętą łamigłówkę dnia."
   },
   "public_profile": "Twój profil tak, jak widzą go inni",
   "last_weeks": "Ostatnie pięć tygodni",
@@ -171,7 +172,9 @@
       "shared_many_body": "Nowi rozwiązujący: {{ count }}. Ostatnio: {{ name }}.",
       "group_title": "Nowa łamigłówka w grupie {{ group }}",
       "group_body": "{{ name }} publikuje „{{ title }}”.",
-      "group_body_untitled": "{{ name }} publikuje nową łamigłówkę."
+      "group_body_untitled": "{{ name }} publikuje nową łamigłówkę.",
+      "last_call_catch_up_body": "Nadrób dzień ({{ weekday }}), żeby utrzymać serię. Dni w serii: {{ count }}."
     }
-  }
+  },
+  "caught_up": "nadrobione"
 }

@@ -20,7 +20,12 @@ export interface Server {
 
 export async function startServer(
   logName: string,
-  { port = PORT, dbPath = DB_PATH, admins = ADMINS } = {},
+  {
+    port = PORT,
+    dbPath = DB_PATH,
+    admins = ADMINS,
+    env = {},
+  }: { port?: number; dbPath?: string; admins?: string; env?: Record<string, string> } = {},
 ): Promise<Server> {
   const url = `http://127.0.0.1:${port}`;
   const answers = () =>
@@ -58,6 +63,11 @@ export async function startServer(
       DOJO_URL: '',
       // The second season: the first one is in the archive (seed.ts)
       DOJO_SEASON: String(DOJO_SEASON),
+      // No streak saves: the seeded days are relative to today, a fixed first day of saves
+      // (`SAVES_FROM`) would give the seeded players saves and open gaps as the days go by.
+      // The catch-up spec starts a server of its own with them (catch-up.spec.ts).
+      HASHI_SAVES_FROM: 'off',
+      ...env,
     },
   });
   const exited = new Promise<number | null>((resolve) => {

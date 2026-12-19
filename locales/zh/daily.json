@@ -88,5 +88,25 @@
     "submit_pending": "正在保存结果…",
     "submit_error": "无法确认你的结果。已解出的棋盘已保留。请重试以确认并保存结果。",
     "submit_retry": "重试结果"
+  },
+  "catch_up": {
+    "offer_title": "你错过了{{ weekday }}的谜题",
+    "offer_text": "补上它，保住你{{ count }}天的连胜。不计排名，完成时会用掉一张补签卡。",
+    "offer_last": "最后机会：只能在下一道每日谜题到来前补上。",
+    "offer_button": "补上",
+    "saves": "补签卡",
+    "badge": "补签 · 不计排名",
+    "cover_title": "补上{{ weekday }}的谜题",
+    "cover_lead": "你错过的每日谜题，计时在服务器上进行。用时只有你自己能看到：没有名次，也没有积分。完成时用掉一张补签卡，这一天计入你的连胜。",
+    "no_help": "补签时没有提示、检查和放弃。中途离开不消耗任何东西。",
+    "nothing_title": "没有需要补的谜题",
+    "nothing_text": "每连续 7 天可获得一张补签卡。有了它，错过的每日谜题可在两天内补上。",
+    "today": "今日之桥",
+    "done_title": "连胜保住了！",
+    "done_text": "{{ weekday }}已计入你的连胜：现在是 {{ count }} 天。",
+    "saves_left": "剩余补签卡",
+    "next": "也补上{{ weekday }}",
+    "closed_title": "补签已过期",
+    "meta_title": "补上错过的每日谜题"
   }
 }

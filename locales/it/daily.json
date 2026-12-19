@@ -88,5 +88,25 @@
     "submit_pending": "Salvataggio del risultato…",
     "submit_error": "Il risultato non è stato confermato. La griglia risolta è al sicuro. Riprova per verificarlo e salvarlo.",
     "submit_retry": "Riprova risultato"
+  },
+  "catch_up": {
+    "offer_title": "Hai saltato {{ weekday }}",
+    "offer_text": "Recuperalo per non perdere la tua serie di {{ count }} giorni. È fuori classifica, e completarlo usa un jolly.",
+    "offer_last": "Ultima occasione: si può recuperare solo fino alla prossima sfida.",
+    "offer_button": "Recupera",
+    "saves": "Jolly",
+    "badge": "Recupero · fuori classifica",
+    "cover_title": "Recupera {{ weekday }}",
+    "cover_lead": "La sfida del giorno che hai saltato, cronometrata sul server. Il tuo tempo lo vedi solo tu: niente posizione, niente punti. Quando finisci, si usa un jolly e il giorno conta per la tua serie.",
+    "no_help": "Nel recupero niente indizi, verifiche o resa. Uscire non costa nulla.",
+    "nothing_title": "Niente da recuperare",
+    "nothing_text": "Ogni 7° giorno di fila guadagni un jolly per la serie. Con un jolly puoi recuperare una sfida del giorno saltata entro due giorni.",
+    "today": "La sfida di oggi",
+    "done_title": "Serie salva!",
+    "done_text": "{{ weekday }} conta per la tua serie: ora sono {{ count }} giorni.",
+    "saves_left": "Jolly rimasti",
+    "next": "Recupera anche {{ weekday }}",
+    "closed_title": "Troppo tardi per recuperare",
+    "meta_title": "Recupera una sfida del giorno saltata"
   }
 }

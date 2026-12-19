@@ -88,5 +88,25 @@
     "submit_pending": "Guardando tu resultado…",
     "submit_error": "No se pudo confirmar tu resultado. Tu tablero resuelto está a salvo. Reintenta para comprobarlo y guardarlo.",
     "submit_retry": "Reintentar resultado"
+  },
+  "catch_up": {
+    "offer_title": "Te perdiste el {{ weekday }}",
+    "offer_text": "Recupéralo para mantener tu racha de {{ count }} días. No cuenta para la clasificación y terminarlo gasta un comodín.",
+    "offer_last": "Última oportunidad: solo se puede recuperar hasta el próximo reto.",
+    "offer_button": "Recuperar",
+    "saves": "Comodines",
+    "badge": "Recuperación · sin clasificar",
+    "cover_title": "Recupera el {{ weekday }}",
+    "cover_lead": "El reto diario que te perdiste, cronometrado en el servidor. Tu tiempo solo lo ves tú: sin puesto ni puntos. Al terminar se gasta un comodín y el día cuenta para tu racha.",
+    "no_help": "Al recuperar no hay pistas, comprobaciones ni rendirse. Salir no cuesta nada.",
+    "nothing_title": "Nada que recuperar",
+    "nothing_text": "Cada 7.º día seguido ganas un comodín de racha. Con él puedes recuperar un reto diario perdido en los dos días siguientes.",
+    "today": "El reto de hoy",
+    "done_title": "¡Racha salvada!",
+    "done_text": "El {{ weekday }} cuenta para tu racha: ahora son {{ count }} días.",
+    "saves_left": "Comodines restantes",
+    "next": "Recupera también el {{ weekday }}",
+    "closed_title": "Demasiado tarde para recuperarlo",
+    "meta_title": "Recupera un reto diario perdido"
   }
 }

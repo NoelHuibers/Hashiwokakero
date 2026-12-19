@@ -206,7 +206,7 @@ async fn running(conn: &Connection, user: i64, day: i64) -> Result<AttemptInfo, 
     }
 }
 
-fn check_bridges(board: &Board, bridges: &[u8]) -> Result<(), ServerFnError> {
+pub(super) fn check_bridges(board: &Board, bridges: &[u8]) -> Result<(), ServerFnError> {
     if bridges.len() != board.edges.len() || bridges.iter().any(|&b| b > 2) {
         return Err(ApiError::WrongPuzzle.into());
     }

@@ -15,7 +15,8 @@
     "best_streak_short": "Reeks",
     "month": "Deze maand",
     "points": "Punten",
-    "medals": "Medailles"
+    "medals": "Medailles",
+    "saves": "Reeksjokers: {{ count }} van {{ max }}. Elke 7e dag op rij levert er een op, en met een joker haal je een gemiste dagpuzzel in."
   },
   "public_profile": "Je profiel zoals anderen het zien",
   "last_weeks": "Laatste vijf weken",
@@ -171,7 +172,9 @@
       "shared_many_body": "Nieuwe oplossers: {{ count }}. De laatste: {{ name }}.",
       "group_title": "Nieuwe puzzel in {{ group }}",
       "group_body": "{{ name }} heeft “{{ title }}” geplaatst.",
-      "group_body_untitled": "{{ name }} heeft een nieuwe puzzel geplaatst."
+      "group_body_untitled": "{{ name }} heeft een nieuwe puzzel geplaatst.",
+      "last_call_catch_up_body": "Haal {{ weekday }} in om je reeks van {{ count }} dagen te houden."
     }
-  }
+  },
+  "caught_up": "ingehaald"
 }

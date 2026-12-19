@@ -13,31 +13,41 @@ use libsql::Connection;
 use crate::model::{SAVES_FROM, StreakState, streak_state};
 use crate::server::db::db_err;
 
-/// What a test set with [`SavesFrom::set`].
-#[cfg(test)]
-#[derive(Clone, Copy)]
-enum Here {
-    Const,
-    Set(Option<i64>),
-}
-
 #[cfg(test)]
 thread_local! {
-    static SAVES_FROM_HERE: std::cell::Cell<Here> = const { std::cell::Cell::new(Here::Const) };
+    static SAVES_FROM_HERE: std::cell::Cell<Option<i64>> = const { std::cell::Cell::new(None) };
 }
 
-/// The first day that earns saves: [`SAVES_FROM`], or what a test set on its thread with
-/// [`SavesFrom::set`].
+/// The first day that earns saves: [`SAVES_FROM`], or `HASHI_SAVES_FROM` if set.
+///
+/// In the tests `None`, unless a test set its own on its thread with [`SavesFrom::set`]: their
+/// days are relative to today, so a fixed day would change what they see as the days go by.
 pub(crate) fn saves_from() -> Option<i64> {
     #[cfg(test)]
-    if let Here::Set(from) = SAVES_FROM_HERE.with(std::cell::Cell::get) {
-        return from;
+    {
+        SAVES_FROM_HERE.with(std::cell::Cell::get)
     }
-    SAVES_FROM
+    #[cfg(not(test))]
+    {
+        static FROM: std::sync::LazyLock<Option<i64>> = std::sync::LazyLock::new(|| {
+            from_setting(std::env::var("HASHI_SAVES_FROM").ok().as_deref())
+        });
+        *FROM
+    }
 }
 
-/// A test's own [`saves_from`] on its thread (`#[tokio::test]` runs on one), back to
-/// [`SAVES_FROM`] when dropped.
+/// `HASHI_SAVES_FROM`: a day number, or `off` for no saves. Unset, empty or not a number:
+/// [`SAVES_FROM`]. The browser tests set it, their seeded days are relative to today.
+fn from_setting(value: Option<&str>) -> Option<i64> {
+    match value.map(str::trim) {
+        None | Some("") => SAVES_FROM,
+        Some("off") => None,
+        Some(day) => day.parse().ok().or(SAVES_FROM),
+    }
+}
+
+/// A test's own [`saves_from`] on its thread (`#[tokio::test]` runs on one), back to `None`
+/// when dropped.
 #[cfg(test)]
 #[must_use]
 pub(crate) struct SavesFrom;
@@ -45,7 +55,7 @@ pub(crate) struct SavesFrom;
 #[cfg(test)]
 impl SavesFrom {
     pub(crate) fn set(from: Option<i64>) -> Self {
-        SAVES_FROM_HERE.with(|cell| cell.set(Here::Set(from)));
+        SAVES_FROM_HERE.with(|cell| cell.set(from));
         Self
     }
 }
@@ -53,7 +63,7 @@ impl SavesFrom {
 #[cfg(test)]
 impl Drop for SavesFrom {
     fn drop(&mut self) {
-        SAVES_FROM_HERE.with(|cell| cell.set(Here::Const));
+        SAVES_FROM_HERE.with(|cell| cell.set(None));
     }
 }
 
@@ -181,3 +191,36 @@ pub(crate) const MERGE_GUEST: [&str; 3] = [
 
 /// SQL for `auth::erase`, `?1` the player: catch-ups are unranked, they go with the account.
 pub(crate) const ERASE: [&str; 1] = ["DELETE FROM catch_ups WHERE user_id = ?1"];
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn the_setting_overrides_the_release_day() {
+        assert_eq!(from_setting(None), SAVES_FROM);
+        assert_eq!(from_setting(Some("")), SAVES_FROM);
+        assert_eq!(from_setting(Some(" 20700 ")), Some(20_700));
+        assert_eq!(from_setting(Some("off")), None);
+        assert_eq!(from_setting(Some("soon")), SAVES_FROM);
+    }
+
+    #[test]
+    fn saves_count_the_whole_history() {
+        // The launch day, see the comment at `SAVES_FROM`
+        assert_eq!(
+            SAVES_FROM,
+            Some(crate::model::parse_date("2026-10-17").unwrap())
+        );
+    }
+
+    #[test]
+    fn tests_have_no_saves_unless_they_set_them() {
+        assert_eq!(saves_from(), None);
+        {
+            let _saves = SavesFrom::set(Some(5));
+            assert_eq!(saves_from(), Some(5));
+        }
+        assert_eq!(saves_from(), None);
+    }
+}

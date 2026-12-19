@@ -88,5 +88,25 @@
     "submit_pending": "Je resultaat wordt opgeslagen…",
     "submit_error": "Je resultaat kon niet worden bevestigd. Je opgeloste bord is veilig. Probeer opnieuw om het te controleren en op te slaan.",
     "submit_retry": "Resultaat opnieuw proberen"
+  },
+  "catch_up": {
+    "offer_title": "Je hebt {{ weekday }} gemist",
+    "offer_text": "Haal de dagpuzzel in om je reeks van {{ count }} dagen te houden. Buiten de ranking, en afmaken kost één joker.",
+    "offer_last": "Laatste kans: inhalen kan alleen tot de volgende dagpuzzel.",
+    "offer_button": "Inhalen",
+    "saves": "Jokers",
+    "badge": "Inhalen · buiten de ranking",
+    "cover_title": "Haal {{ weekday }} in",
+    "cover_lead": "De dagpuzzel die je miste, met de klok op de server. Alleen jij ziet je tijd: geen plaats, geen punten. Als je klaar bent, gaat er één joker af en telt de dag mee voor je reeks.",
+    "no_help": "Bij inhalen zijn er geen hints, controles of opgeven. Weggaan kost niets.",
+    "nothing_title": "Niets in te halen",
+    "nothing_text": "Elke 7e dag op rij levert een reeksjoker op. Daarmee haal je een gemiste dagpuzzel binnen twee dagen in.",
+    "today": "De dagpuzzel van vandaag",
+    "done_title": "Reeks gered!",
+    "done_text": "{{ weekday }} telt mee voor je reeks: nu {{ count }} dagen.",
+    "saves_left": "Jokers over",
+    "next": "Haal ook {{ weekday }} in",
+    "closed_title": "Te laat om in te halen",
+    "meta_title": "Een gemiste dagpuzzel inhalen"
   }
 }

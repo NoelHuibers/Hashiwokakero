@@ -15,7 +15,8 @@
     "best_streak_short": "السلسلة",
     "month": "هذا الشهر",
     "points": "النقاط",
-    "medals": "الميداليات"
+    "medals": "الميداليات",
+    "saves": "إنقاذ السلسلة: {{ count }} من {{ max }}. كل يوم سابع متتالٍ يمنحك واحدًا، وكل واحد يعوّض لغز يوم فاتك."
   },
   "public_profile": "ملفك الشخصي كما يراه الآخرون",
   "last_weeks": "آخر خمسة أسابيع",
@@ -171,7 +172,9 @@
       "shared_many_body": "لاعبون جدد حلّوه: {{ count }}. آخرهم: {{ name }}.",
       "group_title": "لغز جديد في {{ group }}",
       "group_body": "{{ name }} نشر «{{ title }}».",
-      "group_body_untitled": "{{ name }} نشر لغزًا جديدًا."
+      "group_body_untitled": "{{ name }} نشر لغزًا جديدًا.",
+      "last_call_catch_up_body": "عوّض لغز يوم {{ weekday }} لتبقى سلسلتك ({{ count }}) مستمرة."
     }
-  }
+  },
+  "caught_up": "مُعوَّض"
 }

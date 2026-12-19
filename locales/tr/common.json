@@ -95,7 +95,8 @@
     "too_many_reports": "Bugünlük bu kadar bildirim yeter, lütfen yarın tekrar dene.",
     "mail_unavailable": "Şu anda buradan e-posta gönderilemiyor, bu yüzden kurtarma e-postaları ve şifre sıfırlama çalışmıyor.",
     "link_expired": "Bu bağlantının süresi doldu ya da zaten kullanıldı.",
-    "email_taken": "Bu adres zaten başka bir hesabın kurtarma e-postası. Önce oradan kaldır."
+    "email_taken": "Bu adres zaten başka bir hesabın kurtarma e-postası. Önce oradan kaldır.",
+    "catch_up_closed": "Bu günlük bulmaca artık telafi edilemez. Hiçbir kurtarma hakkı harcanmadı."
   },
   "solver": {
     "title": "SAT çözücü",

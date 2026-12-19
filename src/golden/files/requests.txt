@@ -31,6 +31,7 @@
 /api/daily_today {}
 /api/delete_account {"password":"correct horse"}
 /api/delete_admin_message {"id":9}
+/api/finish_catch_up {"day":20380,"bridges":[2,1]}
 /api/forgot_password {"login":"noel","locale":"de"}
 /api/generate_puzzle {"params":{"width":7,"height":7,"difficulty":"Hard","seed":18446744073709551615}}
 /api/give_up_group_race {"id":6}
@@ -47,6 +48,7 @@
 /api/leave_group_race {"id":6}
 /api/load_admin_overview {}
 /api/load_banzuke {"id":2,"monday":20377}
+/api/load_catch_up {}
 /api/load_dojo_benchmarks {}
 /api/load_dojo_board {}
 /api/load_dojo_me {}
@@ -102,6 +104,7 @@
 /api/share_puzzle {"puzzle":{"width":3,"height":3,"islands":[{"pos":{"x":0,"y":0},"required":2},{"pos":{"x":2,"y":0},"required":3},{"pos":{"x":2,"y":2},"required":1}]},"solve":{"bridges":[2,1],"time_ms":133000,"moves":4,"hints":1}}
 /api/show_stamp {"stamp":"Gold"}
 /api/solve_puzzle {"puzzle":{"width":3,"height":3,"islands":[{"pos":{"x":0,"y":0},"required":2},{"pos":{"x":2,"y":0},"required":3},{"pos":{"x":2,"y":2},"required":1}]},"config":{"kind":"Cdcl","heuristic":"Vsids","restarts":{"Geometric":{"threshold":100,"factor_percent":150}},"subsumption":true,"timeout_ms":10000},"unique":true}
+/api/start_catch_up {"day":20380}
 /api/start_daily {"device":"0123456789abcdef0123456789abcdef"}
 /api/start_group_puzzle {"id":4}
 /api/start_group_race {"id":6}

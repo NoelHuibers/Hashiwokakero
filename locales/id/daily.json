@@ -88,5 +88,25 @@
     "submit_pending": "Menyimpan hasilmu…",
     "submit_error": "Hasilmu belum dapat dipastikan. Papan yang sudah diselesaikan tetap aman. Coba lagi untuk memeriksa dan menyimpannya.",
     "submit_retry": "Coba lagi hasil"
+  },
+  "catch_up": {
+    "offer_title": "Kamu melewatkan hari {{ weekday }}",
+    "offer_text": "Susul teka-teki itu agar rekor beruntunmu ({{ count }} hari) tetap jalan. Tanpa peringkat, dan menyelesaikannya memakai satu penyelamat.",
+    "offer_last": "Kesempatan terakhir: hanya bisa disusul sampai teka-teki harian berikutnya.",
+    "offer_button": "Susul",
+    "saves": "Penyelamat",
+    "badge": "Susulan · tanpa peringkat",
+    "cover_title": "Susul hari {{ weekday }}",
+    "cover_lead": "Teka-teki harian yang kamu lewatkan, jam berjalan di server. Waktumu hanya kamu yang lihat: tanpa peringkat, tanpa poin. Saat selesai, satu penyelamat terpakai dan hari itu dihitung untuk rekor beruntunmu.",
+    "no_help": "Saat menyusul tidak ada petunjuk, cek, atau menyerah. Keluar tidak memakai apa pun.",
+    "nothing_title": "Tidak ada yang perlu disusul",
+    "nothing_text": "Setiap hari ke-7 berturut-turut memberi satu penyelamat rekor. Dengan itu, teka-teki harian yang terlewat bisa disusul dalam dua hari.",
+    "today": "Jembatan hari ini",
+    "done_title": "Rekor beruntun selamat!",
+    "done_text": "Hari {{ weekday }} dihitung untuk rekor beruntunmu: sekarang {{ count }} hari.",
+    "saves_left": "Sisa penyelamat",
+    "next": "Susul juga hari {{ weekday }}",
+    "closed_title": "Terlambat untuk menyusul",
+    "meta_title": "Susul teka-teki harian yang terlewat"
   }
 }

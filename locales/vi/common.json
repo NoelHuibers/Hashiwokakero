@@ -95,7 +95,8 @@
     "too_many_reports": "Hôm nay bạn đã gửi đủ báo cáo rồi, vui lòng thử lại vào ngày mai.",
     "mail_unavailable": "Hiện không thể gửi email từ đây, nên email khôi phục và đặt lại mật khẩu không hoạt động.",
     "link_expired": "Liên kết này đã hết hạn hoặc đã được dùng.",
-    "email_taken": "Địa chỉ này đã là email khôi phục của một tài khoản khác. Hãy gỡ nó ở đó trước."
+    "email_taken": "Địa chỉ này đã là email khôi phục của một tài khoản khác. Hãy gỡ nó ở đó trước.",
+    "catch_up_closed": "Câu đố ngày này không thể giải bù nữa. Không lượt cứu chuỗi nào bị dùng."
   },
   "solver": {
     "title": "Bộ giải SAT",

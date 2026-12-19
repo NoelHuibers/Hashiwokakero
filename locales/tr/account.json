@@ -15,7 +15,8 @@
     "best_streak_short": "Seri",
     "month": "Bu ay",
     "points": "Puan",
-    "medals": "Madalya"
+    "medals": "Madalya",
+    "saves": "Seri kurtarma hakları: {{ count }} / {{ max }}. Üst üste her 7. gün bir tane kazandırır ve her biri kaçırılan bir günlük bulmacayı telafi eder."
   },
   "public_profile": "Profilin, başkalarının gördüğü gibi",
   "last_weeks": "Son beş hafta",
@@ -171,7 +172,9 @@
       "shared_many_body": "Yeni çözenler: {{ count }}. Sonuncusu: {{ name }}.",
       "group_title": "{{ group }} grubunda yeni bulmaca",
       "group_body": "{{ name }} “{{ title }}” bulmacasını paylaştı.",
-      "group_body_untitled": "{{ name }} yeni bir bulmaca paylaştı."
+      "group_body_untitled": "{{ name }} yeni bir bulmaca paylaştı.",
+      "last_call_catch_up_body": "Serini ({{ count }} gün) korumak için kaçırdığın günü telafi et: {{ weekday }}."
     }
-  }
+  },
+  "caught_up": "telafi edildi"
 }

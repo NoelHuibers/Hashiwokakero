@@ -125,10 +125,17 @@ pub fn format_duration(ms: i64) -> String {
     }
 }
 
-/// The first day whose dailies earn streak saves, `None` while saves are off: then nobody has
-/// saves, no gap stays open and caught-up days don't count, streaks are as before. See
-/// `docs/streak-saves.md`.
-pub const SAVES_FROM: Option<i64> = None;
+/// The first day whose dailies earn streak saves: the daily's launch day.
+///
+/// Catch-ups shipped on 2026-12-19, and players start with the saves their history earns them
+/// under the same rules (14 days in a row: 2), rather than all starting at 0. No catch-up exists
+/// before the release, so best streaks and stamps don't change.
+///
+/// `None` would turn saves off: then nobody has saves, no gap stays open and caught-up days
+/// don't count, streaks are as before. See `docs/streak-saves.md`. The server can override it
+/// with `HASHI_SAVES_FROM` (a day number, or `off`), the browser tests do
+/// (`server::daily::streak::saves_from`).
+pub const SAVES_FROM: Option<i64> = Some(LAUNCH_DAY);
 /// Every this many days in a row earn a save.
 pub const SAVE_EVERY: i64 = 7;
 /// The most saves held at once.

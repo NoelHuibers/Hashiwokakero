@@ -15,7 +15,8 @@
     "best_streak_short": "Sequência",
     "month": "Este mês",
     "points": "Pontos",
-    "medals": "Medalhas"
+    "medals": "Medalhas",
+    "saves": "Coringas de sequência: {{ count }} de {{ max }}. A cada 7 dias seguidos você ganha um, e cada um recupera um desafio diário perdido."
   },
   "public_profile": "Seu perfil como os outros o veem",
   "last_weeks": "Últimas cinco semanas",
@@ -171,7 +172,9 @@
       "shared_many_body": "Novas soluções: {{ count }}. A última, de {{ name }}.",
       "group_title": "Novo puzzle em {{ group }}",
       "group_body": "{{ name }} publicou “{{ title }}”.",
-      "group_body_untitled": "{{ name }} publicou um puzzle novo."
+      "group_body_untitled": "{{ name }} publicou um puzzle novo.",
+      "last_call_catch_up_body": "Recupere o desafio de {{ weekday }} para manter sua sequência de {{ count }} dias."
     }
-  }
+  },
+  "caught_up": "recuperado"
 }

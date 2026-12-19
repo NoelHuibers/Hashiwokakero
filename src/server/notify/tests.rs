@@ -511,6 +511,138 @@ async fn the_last_call_reaches_a_player_with_an_open_gap() {
     }
 }
 
+/// With an open gap the last call names the day to catch up and the streak, and it also comes
+/// once today's daily is done if the gap closes at the end of today. It doesn't go out once the
+/// day is caught up, nor for a gap that stays open tomorrow once today's daily is done.
+#[tokio::test]
+async fn the_last_call_asks_to_catch_up_the_missed_day() {
+    use crate::server::daily::streak::SavesFrom;
+
+    let conn = db("last-call-catch-up").await;
+    let day = day();
+    let _on = SavesFrom::set(Some(day - 30));
+    // A week (a save), yesterday (Wednesday) missed, today not done
+    let open = player(&conn, "open").await;
+    // A week, Tuesday missed, yesterday and today solved: Tuesday closes tonight
+    let closing = player(&conn, "closing").await;
+    // A week, yesterday missed, today solved: the gap stays open until tomorrow
+    let later = player(&conn, "later").await;
+    // Every day: no gap, today solved
+    let done = player(&conn, "done").await;
+    let mut phones = Vec::new();
+    for user in [open, closing, later, done] {
+        phones.push(wants_all(&conn, user, None).await);
+    }
+    for d in day - 8..=day - 2 {
+        solved(&conn, open, d, 60_000).await;
+        solved(&conn, later, d, 60_000).await;
+    }
+    for d in (day - 9..=day - 3).chain([day - 1, day]) {
+        solved(&conn, closing, d, 60_000).await;
+    }
+    for d in day - 8..=day {
+        solved(&conn, done, d, 60_000).await;
+    }
+    solved(&conn, later, day, 60_000).await;
+
+    // The Android app knows when to ask
+    assert_eq!(
+        next_last_call(&conn, closing, at(day, 3.0)).await.unwrap(),
+        Some(at(day, 21.0))
+    );
+    assert_eq!(
+        next_last_call(&conn, later, at(day, 3.0)).await.unwrap(),
+        Some(at(day + 1, 21.0))
+    );
+    assert_eq!(queue_last_calls(&conn, at(day, 21.0)).await.unwrap(), 2);
+    let args = |user| {
+        let conn = &conn;
+        async move {
+            let out = outbox(conn, user).await;
+            assert_eq!(out.len(), 1, "one last call");
+            out[0].2.clone()
+        }
+    };
+    assert_eq!((args(open).await.day, args(open).await.count), (day - 1, 7));
+    assert_eq!(
+        (args(closing).await.day, args(closing).await.count),
+        (day - 2, 9)
+    );
+    for user in [later, done] {
+        assert_eq!(kinds(&conn, user).await, Vec::<String>::new());
+    }
+
+    // In the device's language, with the weekday and the streak
+    let got = poll(&conn, phones[1].id, &phones[1].secret, at(day, 21.1))
+        .await
+        .unwrap()
+        .unwrap()
+        .messages;
+    assert_eq!(got.len(), 1);
+    assert_eq!(got[0].body, "Catch up Tuesday to keep your 9-day streak.");
+
+    // The open one does today's daily: its gap stays open until tomorrow, the call doesn't go
+    // out any more. It goes out to nobody once the day is caught up.
+    solved(&conn, open, day, 60_000).await;
+    let got = poll(&conn, phones[0].id, &phones[0].secret, at(day, 21.2))
+        .await
+        .unwrap()
+        .unwrap()
+        .messages;
+    assert_eq!(got, []);
+    let again = player(&conn, "again").await;
+    let phone = wants_all(&conn, again, None).await;
+    for d in (day - 9..=day - 3).chain([day - 1, day]) {
+        solved(&conn, again, d, 60_000).await;
+    }
+    assert_eq!(queue_last_calls(&conn, at(day, 21.3)).await.unwrap(), 1);
+    conn.execute(
+        "INSERT INTO catch_ups (user_id, day, started_at, finished_at, time_ms) VALUES (?1, ?2, 0, 1, 1)",
+        params![again, day - 2],
+    )
+    .await
+    .unwrap();
+    let got = poll(&conn, phone.id, &phone.secret, at(day, 21.4))
+        .await
+        .unwrap()
+        .unwrap()
+        .messages;
+    assert_eq!(got, []);
+}
+
+/// When the last call comes, and what it says, from the streak alone.
+#[test]
+fn the_last_call_follows_the_streak() {
+    use crate::model::StreakState;
+
+    let day = 100;
+    let state = |current, missed: &[i64]| StreakState {
+        current,
+        best: current,
+        saves: 1,
+        missed: missed.to_vec(),
+    };
+    let plain = Some(Args::default());
+    let gap = |missed, count| {
+        Some(Args {
+            day: missed,
+            count,
+            ..Args::default()
+        })
+    };
+    // No streak: never
+    assert_eq!(last_call(&state(0, &[]), day, false), None);
+    // A streak without a gap: while today's daily isn't done
+    assert_eq!(last_call(&state(5, &[]), day, false), plain);
+    assert_eq!(last_call(&state(5, &[]), day, true), None);
+    // A gap of yesterday: while today's daily isn't done, it stays open tomorrow
+    assert_eq!(last_call(&state(5, &[99]), day, false), gap(99, 5));
+    assert_eq!(last_call(&state(5, &[99]), day, true), None);
+    // A gap that closes tonight: also once today's daily is done
+    assert_eq!(last_call(&state(5, &[98]), day, true), gap(98, 5));
+    assert_eq!(last_call(&state(5, &[98, 99]), day, false), gap(98, 5));
+}
+
 #[tokio::test]
 async fn a_last_call_for_a_daily_done_since_never_goes_out() {
     let conn = db("last-call-done").await;

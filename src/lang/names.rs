@@ -6,7 +6,8 @@ use leptos::prelude::ServerFnError;
 use crate::i18n::{Locale, td_string};
 use crate::model::{ApiError, Stamp, is_blocked_name, month_civil};
 
-fn weekday_name(locale: Locale, weekday: usize) -> &'static str {
+/// "Tuesday", a day of the week (0 is Monday, see `model::weekday`).
+pub fn weekday_name(locale: Locale, weekday: usize) -> &'static str {
     match weekday {
         0 => td_string!(locale, common.weekday.mon),
         1 => td_string!(locale, common.weekday.tue),
@@ -380,6 +381,7 @@ fn error_text_in(app: bool, locale: Locale, error: &ServerFnError) -> String {
         ApiError::RaceNotJoined => td_string!(locale, race.errors.not_joined),
         ApiError::RaceNotRunning => td_string!(locale, race.errors.not_running),
         ApiError::RaceDone => td_string!(locale, race.errors.done),
+        ApiError::CatchUpClosed => td_string!(locale, common.errors.catch_up_closed),
     }
     .to_string()
 }

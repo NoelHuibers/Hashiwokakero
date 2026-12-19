@@ -88,5 +88,25 @@
     "submit_pending": "Dein Ergebnis wird gespeichert…",
     "submit_error": "Dein Ergebnis konnte nicht bestätigt werden. Dein gelöstes Brett ist sicher. Versuche es erneut, um es zu prüfen und zu speichern.",
     "submit_retry": "Ergebnis erneut versuchen"
+  },
+  "catch_up": {
+    "offer_title": "Du hast {{ weekday }} verpasst",
+    "offer_text": "Hol das Tagesrätsel nach, damit deine Serie von {{ count }} Tagen hält. Ohne Wertung, und das Lösen kostet einen Joker.",
+    "offer_last": "Letzte Gelegenheit: Nachholen geht nur bis zum nächsten Tagesrätsel.",
+    "offer_button": "Nachholen",
+    "saves": "Joker",
+    "badge": "Nachholen · ohne Wertung",
+    "cover_title": "{{ weekday }} nachholen",
+    "cover_lead": "Das verpasste Tagesrätsel, die Uhr läuft auf dem Server. Deine Zeit siehst nur du: kein Rang, keine Punkte. Wenn du fertig bist, wird ein Joker eingelöst und der Tag zählt für deine Serie.",
+    "no_help": "Beim Nachholen gibt es keine Tipps, kein Prüfen und kein Aufgeben. Abbrechen kostet nichts.",
+    "nothing_title": "Nichts nachzuholen",
+    "nothing_text": "Jeder 7. Tag in Folge bringt einen Serien-Joker. Mit ihm lässt sich ein verpasstes Tagesrätsel innerhalb von zwei Tagen nachholen.",
+    "today": "Das heutige Tagesrätsel",
+    "done_title": "Serie gerettet!",
+    "done_text": "{{ weekday }} zählt für deine Serie: jetzt {{ count }} Tage.",
+    "saves_left": "Übrige Joker",
+    "next": "Auch {{ weekday }} nachholen",
+    "closed_title": "Zu spät zum Nachholen",
+    "meta_title": "Verpasstes Tagesrätsel nachholen"
   }
 }

@@ -95,7 +95,8 @@
     "too_many_reports": "Genoeg meldingen voor vandaag, probeer het morgen opnieuw.",
     "mail_unavailable": "Vanaf hier kan nu geen e-mail worden verstuurd, dus herstel-e-mails en het opnieuw instellen van wachtwoorden werken niet.",
     "link_expired": "Deze link is verlopen of al gebruikt.",
-    "email_taken": "Dit adres is al de herstel-e-mail van een ander account. Verwijder het daar eerst."
+    "email_taken": "Dit adres is al de herstel-e-mail van een ander account. Verwijder het daar eerst.",
+    "catch_up_closed": "Deze dagpuzzel kan niet meer ingehaald worden. Er is geen joker gebruikt."
   },
   "solver": {
     "title": "SAT-solver",

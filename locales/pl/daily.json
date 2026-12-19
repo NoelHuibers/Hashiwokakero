@@ -88,5 +88,25 @@
     "submit_pending": "Zapisywanie wyniku…",
     "submit_error": "Nie udało się potwierdzić wyniku. Rozwiązana plansza jest bezpieczna. Ponów próbę, aby sprawdzić i zapisać wynik.",
     "submit_retry": "Ponów wynik"
+  },
+  "catch_up": {
+    "offer_title": "Ominięty dzień: {{ weekday }}",
+    "offer_text": "Nadrób tę łamigłówkę dnia, żeby utrzymać serię (dni: {{ count }}). Poza rankingiem, a ukończenie zużywa jedno koło ratunkowe.",
+    "offer_last": "Ostatnia szansa: można ją nadrobić tylko do następnej łamigłówki dnia.",
+    "offer_button": "Nadrób",
+    "saves": "Koła ratunkowe",
+    "badge": "Nadrabianie · poza rankingiem",
+    "cover_title": "Nadrób dzień: {{ weekday }}",
+    "cover_lead": "Ominięta łamigłówka dnia, zegar działa na serwerze. Swój czas widzisz tylko ty: bez miejsca i punktów. Po ukończeniu zużywasz jedno koło ratunkowe, a dzień liczy się do serii.",
+    "no_help": "Przy nadrabianiu nie ma podpowiedzi, sprawdzania ani poddawania się. Wyjście nic nie kosztuje.",
+    "nothing_title": "Nie ma czego nadrabiać",
+    "nothing_text": "Co 7. dzień z rzędu dostajesz koło ratunkowe serii. Dzięki niemu ominiętą łamigłówkę dnia można nadrobić w ciągu dwóch dni.",
+    "today": "Dzisiejszy most",
+    "done_title": "Seria uratowana!",
+    "done_text": "Dzień {{ weekday }} liczy się do serii. Dni w serii: {{ count }}.",
+    "saves_left": "Pozostałe koła ratunkowe",
+    "next": "Nadrób też dzień: {{ weekday }}",
+    "closed_title": "Za późno na nadrobienie",
+    "meta_title": "Nadrób ominiętą łamigłówkę dnia"
   }
 }

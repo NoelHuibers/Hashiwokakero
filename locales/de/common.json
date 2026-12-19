@@ -95,7 +95,8 @@
     "too_many_reports": "Für heute sind es genug Meldungen, bitte versuch es morgen wieder.",
     "mail_unavailable": "Von hier aus lassen sich gerade keine E-Mails senden, deshalb funktionieren Wiederherstellungs-E-Mails und das Zurücksetzen des Passworts nicht.",
     "link_expired": "Dieser Link ist abgelaufen oder wurde schon benutzt.",
-    "email_taken": "Diese Adresse ist schon die Wiederherstellungs-E-Mail eines anderen Kontos. Entferne sie dort zuerst."
+    "email_taken": "Diese Adresse ist schon die Wiederherstellungs-E-Mail eines anderen Kontos. Entferne sie dort zuerst.",
+    "catch_up_closed": "Dieses Tagesrätsel lässt sich nicht mehr nachholen. Es wurde kein Joker eingelöst."
   },
   "solver": {
     "title": "SAT-Solver",

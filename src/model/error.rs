@@ -103,10 +103,13 @@ pub enum ApiError {
     RaceNotRunning,
     /// The player solved the race or gave up already.
     RaceDone,
+    /// The day isn't the one the player can catch up (any more): not the oldest of an open gap,
+    /// its window closed, a revealed or flagged run, or no save left. Nothing was spent.
+    CatchUpClosed,
 }
 
 impl ApiError {
-    pub const ALL: [Self; 55] = [
+    pub const ALL: [Self; 56] = [
         Self::Database,
         Self::Internal,
         Self::ArchiveOnlyPast,
@@ -162,6 +165,7 @@ impl ApiError {
         Self::RaceNotJoined,
         Self::RaceNotRunning,
         Self::RaceDone,
+        Self::CatchUpClosed,
     ];
 
     pub fn code(self) -> &'static str {
@@ -221,6 +225,7 @@ impl ApiError {
             Self::RaceNotJoined => "race_not_joined",
             Self::RaceNotRunning => "race_not_running",
             Self::RaceDone => "race_done",
+            Self::CatchUpClosed => "catch_up_closed",
         }
     }
 

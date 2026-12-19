@@ -6,8 +6,9 @@ counts for the streak.
 
 ## Rules
 
-- **Earning.** Every 7th day in a row earns a save, at most 2 held at once. Only days from
-  [`SAVES_FROM`](#rollout) on count, so nobody starts with saves.
+- **Earning.** Every 7th day in a row earns a save, at most 2 held at once. Days from
+  [`SAVES_FROM`](#rollout) on count, which is the launch day, so players start with the saves
+  their history earned them.
 - **Missing a day.** The streak stays open while the days missed since the last counted day
   are no more than the saves held and all lie within the last 2 days. Today is never missed
   before it ends.
@@ -114,7 +115,7 @@ profile only shows that the day was caught up.
 
 `SAVES_FROM: Option<i64>` in `model/calendar.rs`. `None` behaves exactly as before (no saves,
 no gap stays open). The first PR adds everything behind `None`; the second, which makes catch-ups
-playable, sets it to the UTC day it ships. History before that day never changes.
+playable, sets it (see below for the day).
 
 1. **Core:** `streak_state` with tests, `catch_ups` table, deletion/merge/cleanup, every
    reader switched over (stats, rivals, stamps, games leaderboards, hall of fame, last call
@@ -122,3 +123,53 @@ playable, sets it to the UTC day it ships. History before that day never changes
 2. **Catch-up:** server functions to start and finish a catch-up (checks above, solution
    verified on the server), daily page offer and unranked play, 補 on the calendar, saves on
    the streak tile, last call text, all languages, e2e. Sets `SAVES_FROM`.
+
+`SAVES_FROM` is `Some(LAUNCH_DAY)`, 2026-10-17. Step 2 shipped on 2026-12-19, and instead of
+everyone starting at 0, the whole history earns saves under the same rules: a player with 14
+days in a row at any point starts with 2, with 7 to 13 with 1. No catch-up existed before the
+release, so best streaks, stamps and ranks don't change; what can change at the release is that
+a player who missed one of the last two dailies and holds saves sees that gap open, with the
+catch-up offer, instead of a broken streak. The server can
+override it with `HASHI_SAVES_FROM` (a day number, or `off`): the browser tests' servers run
+with `off`, their seeded days are relative to today and a fixed day would give the seeded
+players saves and open gaps as the days go by; the catch-up spec starts its own with saves
+from a month back. The unit tests have no saves unless they set them (`SavesFrom::set`).
+
+## How step 2 plays it
+
+Decisions where the rules above leave room:
+
+- **Its own page.** The catch-up is played at `/catch-up`, linked from the offer card on the
+  daily page. The card sits in the daily page's side column: at the top before today's daily
+  is started, under the result card once it's done, hidden while today's daily is played (on
+  phones the column comes after the board). The page shows the missed day's header (its
+  weekday stamp, date, number) with a "補 Catch-up · unranked" badge. Its board is kept in the
+  browser under `hashi.catchup.v1`, apart from today's (`hashi.daily.v1`), so neither ever
+  shows the other's bridges; a reload restores it by the puzzle, like the daily.
+- **No help.** No hints, checks or giving up in a catch-up: `catch_ups` has no columns for
+  them, and the time is the player's own anyway. Leaving costs nothing; another start keeps
+  the clock of the first.
+- **Verified, nothing more.** The finish checks the board like a ranked submit
+  (`check_bridges`, `Board::check`), with no move log, flag, rank, rank clock or replay. The
+  time is the server's receipt of the finish minus the start. A finish sent again after it
+  counted (a lost answer) answers the same and spends nothing.
+- **One error for every closed door.** Not the oldest day of an open gap, a revealed or flagged
+  run, no save, or a window that closed: `E:catch_up_closed`, "This daily can't be caught up
+  any more. No save was spent." At the finish the page shows it as its own card ("Too late to
+  catch up") instead of a toast.
+- **Two missed days.** The finish card offers the second one right away.
+- **Best streak.** The record tiles show `max(current, best)` as the best streak. The hall of
+  fame's current streak never exceeds its best (an open gap breaks it there), and the rivals
+  board shows no best.
+- **Saves are public.** The marks show on the streak tile wherever it is: the own account and
+  the public profile (unlike a catch-up's time). The "This week" tile counts ranked days only,
+  like the solved count.
+- **Last call.** With an open gap it names the gap's oldest day and the current streak. Once
+  today's daily is done it still comes if that day closes tonight (`today - 2`), and a device
+  doesn't get it any more once the day is caught up. A gap of yesterday alone stays open until
+  tomorrow, so with today's daily done there is no last call for it.
+- **Words.** "Save" is a joker in German, French and Dutch, a comodín, jolly or coringa in
+  Spanish, Italian and Portuguese, a lifeline (koło ratunkowe) in Polish, an insurance
+  (страховка) in Russian and Ukrainian, a 补签卡/補簽卡 (make-up card) in Chinese, a 보호권 in
+  Korean, 救済 in Japanese. Inflected languages (Polish, Russian, Ukrainian, Turkish) name the
+  weekday after a colon, so it never needs a case ending.

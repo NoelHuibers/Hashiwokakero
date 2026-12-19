@@ -5,8 +5,8 @@ use leptos_i18n::Locale as _;
 use serde_json::Value;
 
 use crate::i18n::{Locale, td_string};
-use crate::lang::localized;
-use crate::model::{NotifyKind, format_duration};
+use crate::lang::{localized, weekday_name};
+use crate::model::{NotifyKind, format_duration, weekday};
 use crate::seo::SITE_URL;
 
 /// What the text of a notification needs.
@@ -18,10 +18,13 @@ pub struct Args {
     pub group: String,
     /// A group puzzle's title, empty without one.
     pub title: String,
-    /// How many solved a shared puzzle.
+    /// How many solved a shared puzzle; the days of the streak in a last call about a missed
+    /// daily.
     pub count: i64,
     /// A daily time, ms.
     pub time_ms: i64,
+    /// The missed daily a last call asks to catch up (see `docs/streak-saves.md`), 0 for none.
+    pub day: i64,
 }
 
 impl Args {
@@ -32,6 +35,7 @@ impl Args {
             "title": self.title,
             "count": self.count,
             "time_ms": self.time_ms,
+            "day": self.day,
         })
         .to_string()
     }
@@ -47,6 +51,7 @@ impl Args {
             title: text("title"),
             count: number("count"),
             time_ms: number("time_ms"),
+            day: number("day"),
         }
     }
 }
@@ -65,6 +70,15 @@ pub(super) fn text(kind: NotifyKind, args: &Args, locale: Locale) -> (String, St
     let name = args.name.as_str();
     let group = args.group.as_str();
     match kind {
+        NotifyKind::LastCall if args.day > 0 => (
+            td_string!(locale, account.notifications.push.last_call_title).to_string(),
+            td_string!(
+                locale,
+                account.notifications.push.last_call_catch_up_body,
+                weekday = weekday_name(locale, weekday(args.day)),
+                count = args.count
+            ),
+        ),
         NotifyKind::LastCall => (
             td_string!(locale, account.notifications.push.last_call_title).to_string(),
             td_string!(locale, account.notifications.push.last_call_body).to_string(),
@@ -129,6 +143,7 @@ mod tests {
             title: "Spiral".into(),
             count: 3,
             time_ms: 83_400,
+            day: 0,
         }
     }
 
@@ -177,6 +192,35 @@ mod tests {
             );
             let (title, body) = text(NotifyKind::LastCall, &Args::default(), locale);
             assert!(!title.is_empty() && !body.is_empty(), "{tag}");
+        }
+    }
+
+    /// A last call about a missed day names its weekday and the streak, in every language.
+    #[test]
+    fn the_last_call_names_the_day_to_catch_up() {
+        // 2027-01-12, a Tuesday
+        let gap = Args {
+            day: crate::model::days_from_civil(2027, 1, 12),
+            count: 12,
+            ..Args::default()
+        };
+        let (title, body) = text(NotifyKind::LastCall, &gap, Locale::en);
+        assert_eq!(title, "Last call for your streak");
+        assert_eq!(body, "Catch up Tuesday to keep your 12-day streak.");
+        let (_, body) = text(NotifyKind::LastCall, &gap, Locale::de);
+        assert_eq!(
+            body,
+            "Hol Dienstag nach, damit deine Serie von 12 Tagen hält."
+        );
+        for &locale in Locale::get_all() {
+            let tag = locale.as_str();
+            let (title, body) = text(NotifyKind::LastCall, &gap, locale);
+            let (plain_title, plain_body) = text(NotifyKind::LastCall, &Args::default(), locale);
+            assert_eq!(title, plain_title, "{tag}");
+            assert_ne!(body, plain_body, "{tag}");
+            assert!(body.contains("12"), "{tag}: {body}");
+            assert!(body.contains(weekday_name(locale, 1)), "{tag}: {body}");
+            assert!(!body.contains("{{"), "{tag}: {body}");
         }
     }
 

@@ -15,7 +15,8 @@
     "best_streak_short": "Serie",
     "month": "Dieser Monat",
     "points": "Punkte",
-    "medals": "Medaillen"
+    "medals": "Medaillen",
+    "saves": "Serien-Joker: {{ count }} von {{ max }}. Jeder 7. Tag in Folge bringt einen, und einer holt ein verpasstes Tagesrätsel nach."
   },
   "public_profile": "Dein Profil, wie andere es sehen",
   "last_weeks": "Letzte fünf Wochen",
@@ -171,7 +172,9 @@
       "shared_many_body": "Neue Lösungen: {{ count }}. Zuletzt von {{ name }}.",
       "group_title": "Neues Rätsel in {{ group }}",
       "group_body": "{{ name }} hat „{{ title }}“ gepostet.",
-      "group_body_untitled": "{{ name }} hat ein neues Rätsel gepostet."
+      "group_body_untitled": "{{ name }} hat ein neues Rätsel gepostet.",
+      "last_call_catch_up_body": "Hol {{ weekday }} nach, damit deine Serie von {{ count }} Tagen hält."
     }
-  }
+  },
+  "caught_up": "nachgeholt"
 }

@@ -88,5 +88,25 @@
     "submit_pending": "Đang lưu kết quả…",
     "submit_error": "Chưa thể xác nhận kết quả. Bàn đã giải của bạn vẫn an toàn. Hãy thử lại để kiểm tra và lưu.",
     "submit_retry": "Thử lại kết quả"
+  },
+  "catch_up": {
+    "offer_title": "Bạn đã bỏ lỡ câu đố {{ weekday }}",
+    "offer_text": "Giải bù để giữ chuỗi {{ count }} ngày của bạn. Không xếp hạng, và khi giải xong sẽ dùng một lượt cứu chuỗi.",
+    "offer_last": "Cơ hội cuối: chỉ có thể giải bù đến khi câu đố ngày tiếp theo đến.",
+    "offer_button": "Giải bù",
+    "saves": "Lượt cứu chuỗi",
+    "badge": "Giải bù · không xếp hạng",
+    "cover_title": "Giải bù câu đố {{ weekday }}",
+    "cover_lead": "Câu đố ngày bạn đã bỏ lỡ, đồng hồ chạy trên máy chủ. Chỉ bạn thấy thời gian của mình: không thứ hạng, không điểm. Khi giải xong, một lượt cứu chuỗi được dùng và ngày đó được tính vào chuỗi của bạn.",
+    "no_help": "Khi giải bù không có gợi ý, kiểm tra hay bỏ cuộc. Rời đi không mất gì.",
+    "nothing_title": "Không có gì để giải bù",
+    "nothing_text": "Cứ mỗi ngày thứ 7 liên tiếp bạn nhận một lượt cứu chuỗi. Với nó, câu đố ngày bị bỏ lỡ có thể được giải bù trong vòng hai ngày.",
+    "today": "Cây cầu hôm nay",
+    "done_title": "Giữ được chuỗi!",
+    "done_text": "{{ weekday }} được tính vào chuỗi của bạn: giờ là {{ count }} ngày.",
+    "saves_left": "Lượt cứu chuỗi còn lại",
+    "next": "Giải bù cả {{ weekday }}",
+    "closed_title": "Quá muộn để giải bù",
+    "meta_title": "Giải bù câu đố ngày đã bỏ lỡ"
   }
 }

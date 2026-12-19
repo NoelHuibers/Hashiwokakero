@@ -291,6 +291,12 @@ fn requests() -> Vec<Entry> {
             expected_attempt: "a1b2c3".into(),
         }),
         entry(&api::DailyReveal { day }),
+        entry(&api::LoadCatchUp {}),
+        entry(&api::StartCatchUp { day: day - 1 }),
+        entry(&api::FinishCatchUp {
+            day: day - 1,
+            bridges: bridges.clone(),
+        }),
         entry(&api::SubmitDaily {
             day,
             bridges: bridges.clone(),

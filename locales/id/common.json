@@ -95,7 +95,8 @@
     "too_many_reports": "Sudah cukup banyak laporan untuk hari ini, coba lagi besok, ya.",
     "mail_unavailable": "Saat ini email tidak bisa dikirim dari sini, jadi email pemulihan dan pengaturan ulang kata sandi tidak berfungsi.",
     "link_expired": "Tautan ini sudah kedaluwarsa atau sudah dipakai.",
-    "email_taken": "Alamat ini sudah menjadi email pemulihan akun lain. Hapus dulu dari sana."
+    "email_taken": "Alamat ini sudah menjadi email pemulihan akun lain. Hapus dulu dari sana.",
+    "catch_up_closed": "Teka-teki harian ini tidak bisa disusul lagi. Tidak ada penyelamat yang terpakai."
   },
   "solver": {
     "title": "Solver SAT",
