@@ -972,7 +972,8 @@ upload key only signs uploads). From then on, with the service account set up
 
 ### iOS releases
 
-"Build IPA (iOS)" runs on `xcode-27` with Xcode 27.1, as ["In CI"](#in-ci-1) does, and builds
+"Build IPA (iOS)" runs on `xcode-27` with Xcode 27.1 (["In CI"](#in-ci-1) does too once
+GitHub's image is fixed), and builds
 with the secrets `APPLE_API_KEY_ID`, `APPLE_API_ISSUER` and `APPLE_API_KEY_P8`, an App Store
 Connect team key with the Admin role (Admin is needed to make certificates):
 
@@ -1474,14 +1475,17 @@ uploads the directory as an artifact): the template changes with Tauri.
 
 ### In CI
 
-"Build app (iOS)" in `.github/workflows/ci.yml` runs on `xcode-27` (Apple silicon, GitHub's preview
-image with Xcode 27) with Xcode 27.1 pinned (`DEVELOPER_DIR`; the release uses the same): the
-iOS 27.1 SDK is the first the iPhone Duo's inner display shows full-screen. Like the Android build
+"Build app (iOS)" in `.github/workflows/ci.yml` runs on `macos-26` (Apple silicon) with Xcode 26.6
+pinned (`DEVELOPER_DIR`), for now. It ran on `xcode-27` with Xcode 27.1, as the release does (the
+iOS 27.1 SDK is the first the iPhone Duo's inner display shows full-screen), until that image's
+20261216 update: since then a booted simulator keeps the runner overloaded for good
+([actions/runner-images#15553](https://github.com/actions/runner-images/issues/15553)), and the
+job ran out of time or lost its runner every time. It goes back once that is fixed. Like the Android build
 it takes the bundle of "Build app (web)" and skips `beforeBuildCommand`. It runs Clippy for `aarch64-apple-ios`, builds
 the debug app for the simulator and checks that the build left `gen/apple` as committed and that the
 icons have no alpha channel. The app is the artifact `ios-simulator-app`, its size in the job
-summary. Then it runs the [simulator test](#simulator-test) on an iPhone 17 simulator of iOS 27.0
-(the image's iOS 27.1 runtime takes the iPhone Duo only), booted while the app builds, with
+summary. Then it runs the [simulator test](#simulator-test) on an iPhone 17 simulator of iOS 26.5
+(on `xcode-27`: iOS 27.0, the image's iOS 27.1 runtime takes the iPhone Duo only), booted while the app builds, with
 hashi.rs blocked on the runner. No iPhone Duo simulator: its first boot takes about 8 minutes,
 and simctl can't unfold it (powering the inner display on and the outer off with
 `simctl io screenConfig` leaves the inner one black, also with the app started again). On its
