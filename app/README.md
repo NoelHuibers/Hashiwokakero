@@ -672,16 +672,17 @@ pnpm run app:android-e2e     # E2E_APK=<path> for another APK
 A release is a tag `app-v<x.y.z>` on main. `.github/workflows/app-release.yml` builds both
 platforms from it:
 
-- Android: the App Bundle for Google Play, signed with the upload key and uploaded to Play's
-  internal test track; from there it is promoted in the Play Console (closed test, production).
+- Android: the App Bundle for Google Play, signed with the upload key and released on Play's
+  production track, live once Google's review passes (the internal test track instead, with a
+  warning, if Play refuses a production release).
 - Android, foss ([Android builds](#android-builds)): an APK per ABI, signed with the direct key,
   on the GitHub release and in [our F-Droid repository](#f-droid-repository), and the arm64-v8a
   and armeabi-v7a ones to the Samsung Galaxy Store ([stores.md](../docs/stores.md#samsung-galaxy-store)),
   the Amazon Appstore ([stores.md](../docs/stores.md#amazon-appstore)) and Huawei AppGallery
   ([stores.md](../docs/stores.md#huawei-appgallery)).
 - iOS: the IPA for the App Store, signed by Xcode with the App Store Connect API key and uploaded
-  to App Store Connect, where it shows up in TestFlight; from there it goes to the testers, and
-  later to App Review (see [iOS releases](#ios-releases)).
+  to App Store Connect, where it shows up in TestFlight; then the version is submitted for App
+  Review and released once Apple approves it (see [iOS releases](#ios-releases)).
 - Desktop: installers for Windows, macOS and Linux on the GitHub release
   ([stores.md](../docs/stores.md#desktop-builds), [Desktop](#desktop)).
 
@@ -717,8 +718,10 @@ platforms from it:
    ```
 
    The tag can follow the merge right away: the workflow waits for main's CI run of the commit.
-3. Once the version exists in App Store Connect (in "Prepare for Submission"), fill its "What's
-   New" in every language from the release notes:
+3. Nothing else: the release job "Submit to App Review" fills in the App Store version's "What's
+   New" in every language from the release notes when it submits it. To fill it in again by hand
+   (e.g. with `APP_STORE_SUBMIT=false`, below), once the version exists in App Store Connect (in
+   "Prepare for Submission"):
 
    ```sh
    gh workflow run store-listing.yml -f platform=apple -f what=text
@@ -754,10 +757,14 @@ the upload key.
   hand. Both are signed with the upload key, which Play only uses to check that an upload is
   ours; Play signs the app it delivers with its own app signing key. So they are safe to publish,
   and a hand-installed APK and the app from Play can't update each other.
-- Google Play, the internal track, with the release notes of `app/store/whatsnew/`. The native
-  symbols (`debugSymbolLevel = "SYMBOL_TABLE"`) and R8's mapping are in the bundle, Play takes
-  them from there. Skipped, with a notice in the job summary, while the `PLAY_SERVICE_ACCOUNT_JSON`
-  secret isn't set. While the app itself is still a draft in the Play Console, Play only accepts
+- Google Play, the production track, with the release notes of `app/store/whatsnew/`: Google
+  reviews it (usually hours, sometimes days) and then it goes live for everyone, unless managed
+  publishing is on in the Play Console. If Play refuses a production release, the job uploads it
+  to the internal track instead and warns: promote it in the Play Console then. The repository
+  variable `PLAY_TRACK` picks another track (`internal` makes every release a test again). The
+  native symbols (`debugSymbolLevel = "SYMBOL_TABLE"`) and R8's mapping are in the bundle, Play
+  takes them from there. Skipped, with a notice in the job summary, while the
+  `PLAY_SERVICE_ACCOUNT_JSON` secret isn't set. While the app itself is still a draft in the Play Console, Play only accepts
   draft releases: set the repository variable `PLAY_RELEASE_STATUS` to `draft` until then (the
   default is `completed`).
 - The workflow's artifact `android-release`, the same two files (30 days).
@@ -1012,6 +1019,15 @@ certificate or profile is kept in the repository's secrets.
   the one the Organizer uses, and it fails the step when App Store Connect refuses the build.
   Apple processes the build (minutes to an hour, with an email) before it appears under
   TestFlight in App Store Connect. Internal testers then get it in the TestFlight app.
+- **App Review.** The job "Submit to App Review" (on Linux, `fastlane ios release` in
+  [fastlane/Fastfile](../fastlane/Fastfile)) then makes the version in App Store Connect (or
+  renames the one in "Prepare for Submission"), fills in its texts and "What's New" from
+  `fastlane/metadata` and `app/store/whatsnew` (`store/assemble.ts --text`), waits until Apple has
+  processed the build, picks it and submits the version for review, released automatically once
+  Apple approves it (usually within a day or two). The screenshots, App Review information, age
+  rating and privacy labels stay as App Store Connect has them. It fails while another
+  submission of the app is in review; "Re-run failed jobs" once that one is done. The repository
+  variable `APP_STORE_SUBMIT=false` stops at TestFlight, to submit by hand.
 - **The IPA** (`hashi-<version>.ipa`, on the GitHub release and in the artifact `ios-release`)
   is the same archive exported for App Store Connect. It is signed for App Store distribution,
   so it only installs through TestFlight or the App Store. A failed or skipped iOS build doesn't

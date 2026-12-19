@@ -1,15 +1,17 @@
 name: App release
 # The mobile app's release (app/README.md, Releases): a tag app-v<x.y.z> on main, whose version
 # all files agree on (scripts/app-version.ts), builds both platforms from the same commit:
-# - Android: the App Bundle for Google Play, signed with the upload key and uploaded to Play's
-#   internal test track.
+# - Android: the App Bundle for Google Play, signed with the upload key and released on Play's
+#   production track (Google reviews it, then it goes live), or the internal test track if
+#   production refuses it.
 # - Android, foss: the build without any proprietary code (no Play Games), an APK per ABI signed
 #   with the direct key, published in our F-Droid repository on GitHub Pages
 #   (https://noelhuibers.github.io/Hashiwokakero/), and uploaded to the Samsung Galaxy Store, the
 #   Amazon Appstore and Huawei AppGallery as updates submitted for review.
 # - iOS: the IPA for the App Store, signed by Xcode with the App Store Connect API key (automatic
 #   signing, cloud-managed certificate) and uploaded to App Store Connect, where it shows up in
-#   TestFlight once Apple has processed it.
+#   TestFlight once Apple has processed it. Then the version is submitted for App Review and
+#   released by itself once Apple approves it.
 # - Desktop (docs/stores.md, Desktop builds): installers for Windows (x64 and arm64), macOS
 #   (universal) and Linux (x64 and arm64), the sources of the desktop stores. macOS signed with
 #   the Developer ID and notarized once its certificate is in the secrets, Windows unsigned.
@@ -243,7 +245,7 @@ jobs:
               exit 1
             fi
             echo "publish=true" >> "$GITHUB_OUTPUT"
-            echo "Release of $REF_NAME: Google Play (internal track), App Store Connect (TestFlight), a GitHub release with the desktop installers, the F-Droid repository, the Galaxy Store, the Amazon Appstore, Huawei AppGallery, the Microsoft Store and the Snap Store" >> "$GITHUB_STEP_SUMMARY"
+            echo "Release of $REF_NAME: Google Play (production), the App Store (App Review), a GitHub release with the desktop installers, the F-Droid repository, the Galaxy Store, the Amazon Appstore, Huawei AppGallery, the Microsoft Store and the Snap Store" >> "$GITHUB_STEP_SUMMARY"
           else
             echo "publish=false" >> "$GITHUB_OUTPUT"
             echo "Dry run on the $REF_TYPE $REF_NAME: built, signed and checked, not published" >> "$GITHUB_STEP_SUMMARY"
@@ -1825,10 +1827,14 @@ jobs:
         uses: actions/deploy-pages@v5
       - run: echo "Published on ${{ steps.deploy.outputs.page_url }}" >> "$GITHUB_STEP_SUMMARY"
 
-  # Google Play's internal test track. Skipped until the PLAY_SERVICE_ACCOUNT_JSON secret (the
-  # service account's JSON key) is set, and Play only accepts uploads through the API after the
-  # first bundle was uploaded by hand (app/README.md, Releases). PLAY_RELEASE_STATUS (a repository
-  # variable) can make it a draft, which Play requires while the app itself is still a draft.
+  # Google Play, the production track: Google reviews the release, then it goes live for everyone
+  # (unless managed publishing is on in the Play Console). If Play refuses a production release
+  # (e.g. the app isn't approved for production yet), the bundle goes to the internal test track
+  # instead, with a warning. Skipped until the PLAY_SERVICE_ACCOUNT_JSON secret (the service
+  # account's JSON key) is set, and Play only accepts uploads through the API after the first
+  # bundle was uploaded by hand (app/README.md, Releases). Repository variables: PLAY_TRACK (the
+  # track, production by default; internal keeps every release a test), PLAY_RELEASE_STATUS
+  # (draft, which Play requires while the app itself is still a draft).
   play:
     name: Upload to Google Play
     needs: [check, android]
@@ -1852,6 +1858,23 @@ jobs:
       # The native symbols and R8's mapping are in the bundle (BUNDLE-METADATA), Play takes them
       # from there
       - if: env.PLAY_SERVICE_ACCOUNT_JSON != ''
+        id: track
+        name: Upload to ${{ vars.PLAY_TRACK || 'production' }}
+        continue-on-error: true
+        uses: r0adkll/upload-google-play@v1
+        with:
+          serviceAccountJsonPlainText: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON }}
+          packageName: rs.hashi
+          releaseFiles: release/hashi-${{ needs.check.outputs.version }}.aab
+          releaseName: ${{ needs.check.outputs.version }}
+          track: ${{ vars.PLAY_TRACK || 'production' }}
+          status: ${{ vars.PLAY_RELEASE_STATUS || 'completed' }}
+          whatsNewDirectory: app/store/whatsnew
+      - if: env.PLAY_SERVICE_ACCOUNT_JSON != '' && steps.track.outcome == 'success'
+        run: echo "Released ${{ needs.check.outputs.version }} on Google Play's ${{ vars.PLAY_TRACK || 'production' }} track (live once Google's review passes)" >> "$GITHUB_STEP_SUMMARY"
+      # Play's edits are all or nothing: the failed one left nothing behind
+      - if: env.PLAY_SERVICE_ACCOUNT_JSON != '' && steps.track.outcome == 'failure' && (vars.PLAY_TRACK || 'production') != 'internal'
+        name: Upload to internal instead
         uses: r0adkll/upload-google-play@v1
         with:
           serviceAccountJsonPlainText: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON }}
@@ -1861,8 +1884,68 @@ jobs:
           track: internal
           status: ${{ vars.PLAY_RELEASE_STATUS || 'completed' }}
           whatsNewDirectory: app/store/whatsnew
-      - if: env.PLAY_SERVICE_ACCOUNT_JSON != ''
-        run: echo "Uploaded ${{ needs.check.outputs.version }} to Google Play's internal track" >> "$GITHUB_STEP_SUMMARY"
+      - if: env.PLAY_SERVICE_ACCOUNT_JSON != '' && steps.track.outcome == 'failure' && (vars.PLAY_TRACK || 'production') != 'internal'
+        run: |
+          echo "::warning::Google Play refused the ${{ vars.PLAY_TRACK || 'production' }} release (see the step above), ${{ needs.check.outputs.version }} is on the internal track: promote it in the Play Console"
+          echo "Google Play refused the ${{ vars.PLAY_TRACK || 'production' }} release, ${{ needs.check.outputs.version }} is on the internal track instead: promote it in the Play Console" >> "$GITHUB_STEP_SUMMARY"
+      - if: env.PLAY_SERVICE_ACCOUNT_JSON != '' && steps.track.outcome == 'failure' && (vars.PLAY_TRACK || 'production') == 'internal'
+        run: |
+          echo "::error::Google Play refused the upload to the internal track"
+          exit 1
+
+  # App Review (app/README.md, iOS releases): once the IPA is in App Store Connect, `fastlane ios
+  # release` makes the version there (or renames the one being prepared), fills in its texts and
+  # "What's New" (app/store/whatsnew, through store/assemble.ts), waits until Apple has processed
+  # the build (minutes to an hour), picks it and submits the version for review. It is released by
+  # itself once Apple approves it. Its screenshots, review information, age rating and privacy
+  # labels stay as App Store Connect has them. Repository variable: APP_STORE_SUBMIT (false: stop
+  # at TestFlight, submit in App Store Connect by hand).
+  appreview:
+    name: Submit to App Review
+    needs: [check, ios]
+    if: needs.check.outputs.publish == 'true' && needs.ios.result == 'success' && vars.APP_STORE_SUBMIT != 'false'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 150
+    env:
+      VERSION: ${{ needs.check.outputs.version }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .node-version
+      # The texts and release_notes.txt of every App Store locale, as store-listing.yml's
+      - run: node store/assemble.ts --text
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: '3.4'
+          bundler-cache: true
+          working-directory: fastlane
+      - name: The API key
+        env:
+          APPLE_API_KEY_ID: ${{ secrets.APPLE_API_KEY_ID }}
+          APPLE_API_ISSUER: ${{ secrets.APPLE_API_ISSUER }}
+          APPLE_API_KEY_P8: ${{ secrets.APPLE_API_KEY_P8 }}
+        run: |
+          umask 077
+          # fastlane's API key JSON (docs.fastlane.tools/app-store-connect-api)
+          node -e '
+            const fs = require("fs");
+            fs.writeFileSync(process.argv[1], JSON.stringify({
+              key_id: process.env.APPLE_API_KEY_ID,
+              issuer_id: process.env.APPLE_API_ISSUER,
+              key: process.env.APPLE_API_KEY_P8,
+              in_house: false,
+            }));
+          ' "$RUNNER_TEMP/asc-key.json"
+      - name: Submit
+        env:
+          BUNDLE_GEMFILE: ${{ github.workspace }}/fastlane/Gemfile
+          APPLE_API_KEY_JSON: ${{ runner.temp }}/asc-key.json
+        run: |
+          bundle exec fastlane ios release version:"$VERSION"
+          echo "Submitted $VERSION to App Review, released on the App Store once Apple approves it" >> "$GITHUB_STEP_SUMMARY"
+      - if: always()
+        run: rm -f "$RUNNER_TEMP/asc-key.json"
 
   # The Samsung Galaxy Store (docs/stores.md, Galaxy Store), with scripts/galaxy-store.ts: the foss
   # APKs of the ABIs of Samsung's phones become the binaries of an update of the app (the older
