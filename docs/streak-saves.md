@@ -6,8 +6,9 @@ counts for the streak.
 
 ## Rules
 
-- **Earning.** Every 7th day in a row earns a save, at most 2 held at once. Only days from
-  [`SAVES_FROM`](#rollout) on count, so nobody starts with saves.
+- **Earning.** Every 7th day in a row earns a save, at most 2 held at once. Days from
+  [`SAVES_FROM`](#rollout) on count, which is the launch day, so players start with the saves
+  their history earned them.
 - **Missing a day.** The streak stays open while the days missed since the last counted day
   are no more than the saves held and all lie within the last 2 days. Today is never missed
   before it ends.
@@ -114,7 +115,7 @@ profile only shows that the day was caught up.
 
 `SAVES_FROM: Option<i64>` in `model/calendar.rs`. `None` behaves exactly as before (no saves,
 no gap stays open). The first PR adds everything behind `None`; the second, which makes catch-ups
-playable, sets it to the UTC day it ships. History before that day never changes.
+playable, sets it (see below for the day).
 
 1. **Core:** `streak_state` with tests, `catch_ups` table, deletion/merge/cleanup, every
    reader switched over (stats, rivals, stamps, games leaderboards, hall of fame, last call
@@ -123,8 +124,12 @@ playable, sets it to the UTC day it ships. History before that day never changes
    verified on the server), daily page offer and unranked play, 補 on the calendar, saves on
    the streak tile, last call text, all languages, e2e. Sets `SAVES_FROM`.
 
-`SAVES_FROM` is `Some(20_776)`, 2026-11-19, the day step 2 was opened. If it is merged later,
-the day moves to the merge day, so no day before the release earns saves. The server can
+`SAVES_FROM` is `Some(LAUNCH_DAY)`, 2026-10-17. Step 2 shipped on 2026-12-19, and instead of
+everyone starting at 0, the whole history earns saves under the same rules: a player with 14
+days in a row at any point starts with 2, with 7 to 13 with 1. No catch-up existed before the
+release, so best streaks, stamps and ranks don't change; what can change at the release is that
+a player who missed one of the last two dailies and holds saves sees that gap open, with the
+catch-up offer, instead of a broken streak. The server can
 override it with `HASHI_SAVES_FROM` (a day number, or `off`): the browser tests' servers run
 with `off`, their seeded days are relative to today and a fixed day would give the seeded
 players saves and open gaps as the days go by; the catch-up spec starts its own with saves

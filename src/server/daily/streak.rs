@@ -206,11 +206,11 @@ mod tests {
     }
 
     #[test]
-    fn saves_start_on_the_release_day() {
-        // 2026-11-19, see the comment at `SAVES_FROM`
+    fn saves_count_the_whole_history() {
+        // The launch day, see the comment at `SAVES_FROM`
         assert_eq!(
             SAVES_FROM,
-            Some(crate::model::parse_date("2026-11-19").unwrap())
+            Some(crate::model::parse_date("2026-10-17").unwrap())
         );
     }
 
