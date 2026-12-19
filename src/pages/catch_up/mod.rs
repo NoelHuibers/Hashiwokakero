@@ -66,7 +66,8 @@ impl CatchUpState {
         self.busy.set(true);
         spawn_local(async move {
             let reply = start_catch_up(day).await;
-            if self.busy.try_set(false).is_none() {
+            // `try_set` gives the value back when the page is gone
+            if self.busy.try_set(false).is_some() {
                 return;
             }
             match reply {
@@ -84,7 +85,7 @@ impl CatchUpState {
         let bridges = self.game.bridges.get_untracked();
         spawn_local(async move {
             let reply = finish_catch_up(day, bridges).await;
-            if self.busy.try_set(false).is_none() {
+            if self.busy.try_set(false).is_some() {
                 return;
             }
             match reply {
