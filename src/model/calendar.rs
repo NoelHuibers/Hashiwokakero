@@ -125,10 +125,11 @@ pub fn format_duration(ms: i64) -> String {
     }
 }
 
-/// The first day whose dailies earn streak saves: the daily's launch day. Catch-ups shipped on
-/// 2026-12-19, and players start with the saves their history earns them under the same rules
-/// (14 days in a row: 2), rather than all starting at 0. No catch-up exists before the release,
-/// so best streaks and stamps don't change.
+/// The first day whose dailies earn streak saves: the daily's launch day.
+///
+/// Catch-ups shipped on 2026-12-19, and players start with the saves their history earns them
+/// under the same rules (14 days in a row: 2), rather than all starting at 0. No catch-up exists
+/// before the release, so best streaks and stamps don't change.
 ///
 /// `None` would turn saves off: then nobody has saves, no gap stays open and caught-up days
 /// don't count, streaks are as before. See `docs/streak-saves.md`. The server can override it

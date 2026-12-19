@@ -97,14 +97,15 @@ test('the iOS project has the version nowhere else', () => {
 });
 
 test('set refuses a versionCode that is not higher', () => {
-  set('1.2.3', dir);
-  for (const version of ['1.2.3', '1.2.2', '0.999.999']) {
+  // Far above the app's own version, which the copy starts at
+  set('99.2.3', dir);
+  for (const version of ['99.2.3', '99.2.2', '98.999.999']) {
     assert.throws(() => set(version, dir), /isn't above/, version);
   }
-  assert.throws(() => set('1.2.1000', dir), /below 1000/);
-  assert.equal(check(dir), '1.2.3');
-  set('1.2.4', dir);
-  assert.equal(check(dir), '1.2.4');
+  assert.throws(() => set('99.2.1000', dir), /below 1000/);
+  assert.equal(check(dir), '99.2.3');
+  set('99.2.4', dir);
+  assert.equal(check(dir), '99.2.4');
 });
 
 test('check fails when one file differs, and names it', () => {
