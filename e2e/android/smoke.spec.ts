@@ -135,9 +135,15 @@ test('Play generates, hints and checks on the phone', async ({ page, device }) =
 });
 
 test('pages that need the server say once that the app is offline', async ({ page }) => {
-  // The ranks make several calls at once, all of them fail
+  // The ranks make several calls at once, all of them fail. The notice shows for 3.6 s, which a
+  // slow emulator can spend hydrating and going idle: it is counted when it shows, watched for
+  // from before the visit.
+  const notices = offlineNotice(page)
+    .first()
+    .waitFor({ timeout: 60_000 })
+    .then(() => offlineNotice(page).count());
   await visit(page, '/ranks');
-  await expect(offlineNotice(page)).toHaveCount(1);
+  expect(await notices, 'offline notices').toBe(1);
   await expect(errorToasts(page)).toHaveCount(0);
   // Not again on the next page while offline, once it went away
   await expect(offlineNotice(page)).toHaveCount(0);
