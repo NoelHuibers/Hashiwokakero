@@ -7,9 +7,14 @@
 #
 # what: text (the texts), images (icon, feature graphic, screenshots) or all.
 #
-# Only the listing. No binary is uploaded and no release, track, rollout, review submission,
-# review information, age rating, privacy labels, data safety, prices or release settings are
-# touched: those are done by hand in the Play Console and App Store Connect.
+# The listing lanes upload no binary and touch no release, track, rollout, review submission,
+# review information, age rating, privacy labels, data safety, prices or release settings: those
+# are done by hand in the Play Console and App Store Connect.
+#
+# One exception, the release workflow's (.github/workflows/app-release.yml, job "Submit to App
+# Review"): `bundle exec fastlane ios release version:1.3.0` makes the version in App Store
+# Connect, fills in its texts and "What's New", picks its build once Apple has processed it and
+# submits it for App Review, released automatically once approved.
 opt_out_usage
 
 STORE = File.expand_path("../target/store/fastlane", __dir__)
@@ -84,5 +89,35 @@ platform :ios do
         include_in_app_purchases: false
       )
     end
+  end
+
+  desc "App Store: the version's texts and build, submitted for App Review (released once approved)"
+  lane :release do |options|
+    version = options[:version].to_s
+    UI.user_error!("version: x.y.z, not '#{version}'") unless version.match?(/\A\d+\.\d+\.\d+\z/)
+    deliver(
+      app_identifier: "rs.hashi",
+      api_key_path: ENV.fetch("APPLE_API_KEY_JSON"),
+      platform: "ios",
+      # The version in "Prepare for Submission", made (or renamed) to this one if needed
+      app_version: version,
+      # Texts with release_notes.txt (store/assemble.ts --text); the screenshots stay as they are
+      metadata_path: File.join(STORE, "apple", "metadata"),
+      skip_screenshots: true,
+      skip_binary_upload: true,
+      # No build_number: deliver then waits until Apple has processed the latest build of this
+      # version (the release job's upload, one build per version) and picks it
+      submit_for_review: true,
+      automatic_release: true,
+      # The export compliance answer is the build's (ITSAppUsesNonExemptEncryption false); these
+      # are only asked when App Store Connect has no answer yet
+      submission_information: {
+        export_compliance_uses_encryption: false,
+        content_rights_contains_third_party_content: false
+      },
+      force: true,
+      run_precheck_before_submit: false,
+      precheck_include_in_app_purchases: false
+    )
   end
 end
